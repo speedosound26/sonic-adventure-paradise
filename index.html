@@ -2,24 +2,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sonic Adventure: Paradise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonic Adventure: Paradise</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071c39;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 90%;
+    max-width: 680px;
+    margin: 65px auto;
+    padding: 28px 20px;
+    background: #123d70;
+    border: 2px solid #76b9e8;
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: bold;
+    font-style: italic;
+    text-shadow: 3px 3px #0875c9;
+    margin: 20px 0 5px;
+}
+
+.subtitle {
+    color: #a9dfff;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #75b9e8;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.language {
+    display: block;
+    width: 80%;
+    max-width: 320px;
+    margin: 15px auto;
+    padding: 14px;
+    color: white;
+    background: linear-gradient(#318bd0, #07519a);
+    border: 2px solid #a9dfff;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.language:hover {
+    background: linear-gradient(#64baff, #1675c4);
+}
+
+.footer {
+    margin-top: 35px;
+    color: #a9c8e5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+</style>
 </head>
+
 <body>
-  <h1>SONIC ADVENTURE: PARADISE</h1>
-  <h2>A new adventure begins.</h2>
+<main class="main">
 
-  <p>
-    Welcome to the official development website
-    of Sonic Adventure: Paradise!
-  </p>
+    <p class="subtitle">SONIC TEAM INSPIRED PROJECT</p>
 
-  <p>More information coming soon.</p>
+    <h1 class="logo">SONIC ADVENTURE<br>PARADISE</h1>
 
-  <footer>
-    An independent fan-made project.
-    Not affiliated with SEGA.
-  </footer>
+    <p>A new adventure begins...</p>
+
+    <hr>
+
+    <h2>SELECT YOUR LANGUAGE</h2>
+
+    <a class="language" href="en/index.html">
+        ENGLISH PAGE
+    </a>
+
+    <a class="language" href="es/index.html">
+        PÁGINA EN ESPAÑOL
+    </a>
+
+    <hr>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+        NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    </p>
+
+</main>
 </body>
 </html>
