@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración - Sonic Adventure: Paradise</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.main {
+    width: 95%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 25px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.subtitle {
+    color: var(--accent-text);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+h1, h2 {
+    color: var(--accent-text);
+    letter-spacing: 2px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 25px 0;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 0;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Selector del idioma de las voces */
+.voice-toggle {
+    display: inline-flex;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    margin-bottom: 20px;
+}
+
+.voice-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voice-btn.active {
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    color: #ffd700;
+}
+
+/* Cuadrícula de personajes */
+.char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.char-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.char-card:hover {
+    transform: scale(1.03);
+    border-color: #ffffff;
+}
+
+.char-card.selected {
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 2px solid white;
+}
+
+.char-name {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.char-quote {
+    font-size: 12.5px;
+    color: #e0f4ff;
+    font-style: italic;
+    min-height: 36px;
+}
+
+.status-bar {
+    background: #06152b;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    margin-top: 20px;
+    color: #ffd700;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.footer {
+    font-size: 11px;
+    color: #a9c8e5;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>OPCIONES DEL SISTEMA Y TEMAS</h1>
+
+    <a class="back" href="index.html">◀ VOLVER A LA PÁGINA PRINCIPAL</a>
+
+    <hr>
+
+    <h2>IDIOMA DE LAS VOCES</h2>
+    <div class="voice-toggle">
+        <button id="btn-en" class="voice-btn active" onclick="setVoiceLang('en')">INGLÉS</button>
+        <button id="btn-jp" class="voice-btn" onclick="setVoiceLang('jp')">日本語 (JAPONÉS)</button>
+    </div>
+
+    <h2>SELECCIONAR TEMA DE PERSONAJE</h2>
+    <p style="font-size: 13px; color: #c8e5ff;">¡Elige un personaje para personalizar los colores del portal y escuchar su frase de voz!</p>
+
+    <div class="char-grid">
+
+        <!-- SONIC -->
+        <div class="char-card selected" id="card-sonic" onclick="selectCharacter('sonic')">
+            <div class="color-dot" style="background: #1a66cc;"></div>
+            <div class="char-name">SONIC THE HEDGEHOG</div>
+            <div class="char-quote" id="quote-sonic">"Aw yeah! This is happenin'!"</div>
+        </div>
+
+        <!-- TAILS -->
+        <div class="char-card" id="card-tails" onclick="selectCharacter('tails')">
+            <div class="color-dot" style="background: #e68a00;"></div>
+            <div class="char-name">MILES "TAILS" PROWER</div>
+            <div class="char-quote" id="quote-tails">"I can do it! Watch me!"</div>
+        </div>
+
+        <!-- KNUCKLES -->
+        <div class="char-card" id="card-knuckles" onclick="selectCharacter('knuckles')">
+            <div class="color-dot" style="background: #cc1a1a;"></div>
+            <div class="char-name">KNUCKLES THE ECHIDNA</div>
+            <div class="char-quote" id="quote-knuckles">"Here I come, rougher than the rest of them!"</div>
+        </div>
+
+        <!-- AMY -->
+        <div class="char-card" id="card-amy" onclick="selectCharacter('amy')">
+            <div class="color-dot" style="background: #e64d8a;"></div>
+            <div class="char-name">AMY ROSE</div>
+            <div class="char-quote" id="quote-amy">"My sweet passion! Leave it to me!"</div>
+        </div>
+
+        <!-- BIG -->
+        <div class="char-card" id="card-big" onclick="selectCharacter('big')">
+            <div class="color-dot" style="background: #6b3fa0;"></div>
+            <div class="char-name">BIG THE CAT</div>
+            <div class="char-quote" id="quote-big">"Froggy, where are you?"</div>
+        </div>
+
+        <!-- GAMMA -->
+        <div class="char-card" id="card-gamma" onclick="selectCharacter('gamma')">
+            <div class="color-dot" style="background: #5c6670;"></div>
+            <div class="char-name">E-102 GAMMA</div>
+            <div class="char-quote" id="quote-gamma">"Target confirmed. Beginning mission."</div>
+        </div>
+
+    </div>
+
+    <div class="status-bar" id="statusBar">
+        TEMA ACTUAL: SONIC THE HEDGEHOG (PREDETERMINADO)
+    </div>
+
+    <audio id="voicePlayer" preload="none"></audio>
+
+    <hr>
+
+    <a class="back" href="index.html">◀ VOLVER A LA PÁGINA PRINCIPAL</a>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE ES UN PROYECTO DE FANS INDEPENDIENTE.<br>
+        NO ESTÁ AFILIADO NI CUENTA CON EL RESPALDO DE SEGA.
+    </p>
+
+</main>
+
+<script>
+let voiceLang = localStorage.getItem("sap_voice_lang") || "en";
+let currentTheme = localStorage.getItem("sap_theme") || "sonic";
+
+const themes = {
+    sonic: {
+        name: "SONIC THE HEDGEHOG",
+        dark: "#071c39", main: "#123d70", card: "#08264a",
+        border: "#76b9e8", accent: "#a9dfff", top: "#318bd0", bottom: "#07519a",
+        en: '"Aw yeah! This is happenin\'!"',
+        jp: '「お楽しみはこれからだぜ！」'
+    },
+    tails: {
+        name: 'MILES "TAILS" PROWER',
+        dark: "#3b2300", main: "#7a4900", card: "#4f2f00",
+        border: "#ffbe4d", accent: "#ffe099", top: "#f09800", bottom: "#9e5e00",
+        en: '"I can do it! Watch me!"',
+        jp: '「僕だってやれるんだ！見ててね！」'
+    },
+    knuckles: {
+        name: "KNUCKLES THE ECHIDNA",
+        dark: "#380707", main: "#731414", card: "#4a0a0a",
+        border: "#ff7070", accent: "#ffb3b3", top: "#d92626", bottom: "#850d0d",
+        en: '"Here I come, rougher than the rest of them!"',
+        jp: '「マスターエメラルドは俺が守る！」'
+    },
+    amy: {
+        name: "AMY ROSE",
+        dark: "#3b0b22", main: "#781b48", card: "#4f0f2e",
+        border: "#ff8cc6", accent: "#ffc2e0", top: "#e64595", bottom: "#941956",
+        en: '"My sweet passion! Leave it to me!"',
+        jp: '「ソニック、待っててね！あたしに任せて！」'
+    },
+    big: {
+        name: "BIG THE CAT",
+        dark: "#1f0e38", main: "#432273", card: "#2b144d",
+        border: "#b88cff", accent: "#dcc2ff", top: "#7c47cc", bottom: "#461e80",
+        en: '"Froggy, where are you?"',
+        jp: '「カエルくん、どこにいっちゃったのかなぁ？」'
+    },
+    gamma: {
+        name: "E-102 GAMMA",
+        dark: "#181c20", main: "#363e47", card: "#22272e",
+        border: "#a3b1bf", accent: "#d4dee8", top: "#687685", bottom: "#39414a",
+        en: '"Target confirmed. Beginning mission."',
+        jp: '「ターゲット確認。ミッションを開始します。」'
+    }
+};
+
+function applyTheme(charKey) {
+    const t = themes[charKey];
+    const root = document.documentElement.style;
+
+    root.setProperty("--bg-dark", t.dark);
+    root.setProperty("--bg-main", t.main);
+    root.setProperty("--bg-card", t.card);
+    root.setProperty("--border-color", t.border);
+    root.setProperty("--accent-text", t.accent);
+    root.setProperty("--btn-top", t.top);
+    root.setProperty("--btn-bottom", t.bottom);
+
+    document.querySelectorAll(".char-card").forEach(c => c.classList.remove("selected"));
+    document.getElementById("card-" + charKey).classList.add("selected");
+    document.getElementById("statusBar").textContent = "TEMA ACTUAL: " + t.name;
+}
+
+function updateQuotes() {
+    Object.keys(themes).forEach(key => {
+        document.getElementById("quote-" + key).textContent = themes[key][voiceLang];
+    });
+
+    document.getElementById("btn-en").classList.toggle("active", voiceLang === "en");
+    document.getElementById("btn-jp").classList.toggle("active", voiceLang === "jp");
+}
+
+function setVoiceLang(lang) {
+    voiceLang = lang;
+    localStorage.setItem("sap_voice_lang", lang);
+    updateQuotes();
+}
+
+function selectCharacter(charKey) {
+    currentTheme = charKey;
+    localStorage.setItem("sap_theme", charKey);
+    applyTheme(charKey);
+
+    const player = document.getElementById("voicePlayer");
+    player.src = `../assets/audio/voices/${charKey}_${voiceLang}.mp3`;
+    player.play().catch(() => {});
+}
+
+applyTheme(currentTheme);
+updateQuotes();
+</script>
+
+</body>
+</html>
