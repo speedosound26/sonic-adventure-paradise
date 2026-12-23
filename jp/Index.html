@@ -20,7 +20,6 @@ body {
     background: #071c39;
     color: white;
     font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-    <script src="../assets/theme.js"></script>
 }
 
 .main {
@@ -40,6 +39,12 @@ header, .footer { text-align: center; }
     max-width: 480px;
     height: auto;
     margin: 15px auto;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+a:hover .logo {
+    transform: scale(1.02);
+    filter: brightness(1.1);
 }
 
 .subtitle {
@@ -59,6 +64,30 @@ hr {
     margin: 25px 0;
 }
 
+.anniversary-box {
+    background: linear-gradient(135deg, #092b50, #165296);
+    border: 2px solid #ffd700;
+    padding: 16px;
+    margin: 20px 0;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    text-align: center;
+}
+
+.anniversary-title {
+    color: #ffd700;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.anniversary-text {
+    color: #e0f4ff;
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin: 0;
+}
+
 .update {
     padding: 15px;
     background: #092b50;
@@ -72,7 +101,6 @@ hr {
     margin-top: 0;
 }
 
-/* Cuadro retro de historial de actualizaciones */
 .whats-new-box {
     max-height: 110px;
     overflow-y: auto;
@@ -159,7 +187,6 @@ hr {
     text-decoration: underline;
 }
 
-/* Detalles retro del footer */
 .retro-counter {
     display: inline-block;
     background: #06152b;
@@ -175,6 +202,17 @@ hr {
     color: #64baff;
     font-weight: bold;
     letter-spacing: 2px;
+}
+
+.legal-box {
+    background: #08264a;
+    border: 1px solid #4d8cc4;
+    padding: 12px 15px;
+    margin-top: 15px;
+    color: #a9c8e5;
+    font-size: 10.5px;
+    line-height: 1.65;
+    text-align: center;
 }
 
 .footer {
@@ -200,9 +238,11 @@ hr {
 <header>
     <p class="subtitle">SONIC TEAM INSPIRED PROJECT</p>
 
-    <img src="../assets/images/paradise-logo.png"
-         alt="Sonic Adventure: Paradise"
-         class="logo">
+    <a href="../index.html" title="言語選択ページへ戻る">
+        <img src="../assets/images/paradise-logo.png"
+             alt="Sonic Adventure: Paradise"
+             class="logo">
+    </a>
 
     <h1>ソニックアドベンチャー：パラダイス</h1>
     <p>新たな冒険が始まる…</p>
@@ -213,10 +253,11 @@ hr {
 </header>
 
 <hr>
+
 <div class="anniversary-box">
     <p class="anniversary-title">★ 『ソニックアドベンチャー』発売記念日おめでとう！ (1998.12.23) ★</p>
     <p class="anniversary-text">
-        1998年12月23日、ドリームキャストと共に新たな時代を切り開いたこの名作に心からの感謝を込めて。この素晴らしいゲームと上川祐司氏のアート、そして心震える音楽がなければ、『ソニックアドベンチャー：パラダイス』は決して生まれませんでした。永遠の冒険にありがとう！
+        1998年12月23日、ドリームキャストと共に新たな時代を切り開いたこの名作に心からの感謝を込めて。この素晴らしいゲームと上川祐司氏のアート、そして心震える音楽がなければ、<strong>『ソニックアドベンチャー：パラダイス』</strong>は決して生まれませんでした。永遠の冒険にありがとう！
     </p>
 </div>
     
@@ -227,7 +268,7 @@ hr {
 
     <div class="whats-new-box">
         <div class="whats-new-item">
-            <span class="date-tag">2026.12.23</span> 日本語版公式サイトを公開しました！<span class="new-badge">NEW!</span>
+            <span class="date-tag">2026.12.23</span> 『ソニックアドベンチャー』発売記念特設＆日本語版公式サイトを公開！<span class="new-badge">NEW!</span>
         </div>
         <div class="whats-new-item">
             <span class="date-tag">2026.11.10</span> 公式X（旧Twitter）にてアートワークを公開！
@@ -285,7 +326,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>メディア</h3>
-        <p>スクリーンショット、ムービー、設定資料などを公開！</p>
+        <p>プロモーションアートやイメージイラストを公開！</p>
     </div>
     <a class="go" href="media.html">[GO!]</a>
 </div>
@@ -315,14 +356,14 @@ hr {
 </div>
 
 <div class="section">
-    <div class="section">
     <div class="section-info">
         <h3>オプション</h3>
         <p>キャラクターテーマやボイス言語を変更できます。</p>
     </div>
     <a class="go" href="Settings.html">[GO!]</a>
-    </div>
-    
+</div>
+
+<div class="section">
     <div class="section-info">
         <h3>このサイトについて</h3>
         <p>『ソニックアドベンチャー：パラダイス』の概要と注意事項。</p>
@@ -339,17 +380,22 @@ hr {
 
     <p>SONIC ADVENTURE: PARADISE</p>
     <p>
-        <a class="language" href="https://x.com/SA1PARADISE" target="_blank">X / TWITTER</a>
+        <a class="language" href="https://x.com/SA1PARADISE" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
         |
-        <a class="language" href="https://discord.gg/VgDSxyG85a" target="_blank">DISCORD</a>
+        <a class="language" href="https://discord.gg/VgDSxyG85a" target="_blank" rel="noopener noreferrer">DISCORD</a>
     </p>
 
-    <p>
-        推奨解像度：800×600以上<br>
-        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
-    </p>
+    <p>推奨解像度：800×600以上</p>
+
+    <div class="legal-box">
+        <strong>【免責事項・著作権表示】</strong><br>
+        本サイトおよび『ソニックアドベンチャー：パラダイス』は、個人ファンによる非営利の二次創作プロジェクトであり、株式会社セガおよびソニックチームとは一切関係ありません。<br><br>
+        「ソニック・ザ・ヘッジホッグ」「ソニックアドベンチャー」「ドリームキャスト」「ソニックチーム」および関連するすべてのキャラクター、名称、ロゴ、素材の商標権・著作権は © SEGA / © SONICTEAM, LTD. に帰属します。
+    </div>
 </footer>
 
 </main>
+
+<script src="../assets/theme.js"></script>
 </body>
 </html>
