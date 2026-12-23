@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sonic Adventure: Paradise - Media Gallery</title>
+
+<link rel="icon" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: white;
+    font-family: "Impress", Arial, sans-serif;
+    text-align: center;
+    background-color: #071c39;
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.main {
+    width: 92%;
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #123d70;
+    border: 2px solid #76b9e8;
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+h1, h2 {
+    color: #a9dfff;
+    letter-spacing: 2px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #75b9e8;
+    margin: 30px 0;
+}
+
+.back {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 20px;
+    background: linear-gradient(#318bd0, #07519a);
+    border: 2px solid #a9dfff;
+    color: white;
+    text-decoration: none;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    border: 3px solid #76b9e8;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.caption {
+    color: #a9dfff;
+    margin-bottom: 20px;
+}
+
+.music {
+    margin: 25px auto;
+    padding: 20px;
+    background: #08264a;
+    border: 1px solid #76b9e8;
+}
+
+audio {
+    width: 100%;
+    max-width: 500px;
+}
+
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 999;
+}
+
+#viewer img {
+    max-width: 95%;
+    max-height: 80vh;
+    border: 3px solid #76b9e8;
+}
+
+#viewer button {
+    margin: 15px;
+    padding: 12px 25px;
+    background: #07519a;
+    color: white;
+    border: 2px solid #a9dfff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.footer {
+    font-size: 11px;
+    color: #a9c8e5;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="main">
+
+<h1>MEDIA GALLERY</h1>
+<p>SONIC ADVENTURE: PARADISE</p>
+
+<a class="back" href="index.html">BACK TO MAIN PAGE</a>
+
+<hr>
+
+<h2>SCREENSHOTS & ARTWORK</h2>
+<p>Click on an image to enlarge it.</p>
+
+<div class="gallery">
+
+<img src="../assets/images/gallery/artwork0.jpg"
+     alt="Paradise Promo 1"
+     onclick="openImage(this)">
+
+<img src="../assets/images/gallery/artwork.jpg"
+     alt="Paradise Promo 2"
+     onclick="openImage(this)">
+
+<img src="../assets/images/gallery/artwork1.jpg"
+     alt="Paradise Promo 3"
+     onclick="openImage(this)">
+
+<img src="../assets/images/gallery/artwork2.jpg"
+     alt="Paradise Promo 4"
+     onclick="openImage(this)">
+
+</div>
+
+<hr>
+
+<h2>SOUND & MUSIC</h2>
+
+<div class="music">
+<h3>SONIC ADVENTURE: PARADISE - MUSIC</h3>
+
+<p class="caption">Listen to music from the project.</p>
+
+<audio controls preload="none">
+    <source src="../assets/audio/SEGA!.mp3"
+            type="audio/mpeg">
+    Your browser does not support audio playback.
+</audio>
+
+</div>
+
+<hr>
+
+<a class="back" href="index.html">BACK</a>
+
+<p class="footer">
+SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+</p>
+
+</main>
+
+<div id="viewer" onclick="closeImage()">
+    <img id="largeImage" src="" alt="Enlarged gallery image">
+    <button onclick="closeImage()">CLOSE</button>
+</div>
+
+<script>
+function openImage(img) {
+    document.getElementById("largeImage").src = img.src;
+    document.getElementById("viewer").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
