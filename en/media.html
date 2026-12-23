@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sonic Adventure: Paradise - Media Gallery</title>
+<title>Media Gallery - Sonic Adventure: Paradise</title>
 
-<link rel="icon" href="../assets/images/favicon.png">
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
 <style>
 @font-face {
@@ -21,7 +21,7 @@
 body {
     margin: 0;
     color: white;
-    font-family: "Impress", Arial, sans-serif;
+    font-family: "Impress", "Trebuchet MS", Arial, sans-serif;
     text-align: center;
     background-color: #071c39;
     background-image: url("../assets/images/background.jpg");
@@ -40,9 +40,21 @@ body {
     box-shadow: 0 0 0 5px #06152b;
 }
 
+.subtitle {
+    color: #a9dfff;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
 h1, h2 {
     color: #a9dfff;
     letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 5px;
 }
 
 hr {
@@ -53,53 +65,62 @@ hr {
 
 .back {
     display: inline-block;
-    padding: 12px 25px;
-    margin: 20px;
+    padding: 10px 22px;
+    margin: 15px 0;
     background: linear-gradient(#318bd0, #07519a);
     border: 2px solid #a9dfff;
     color: white;
     text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.back:hover {
+    background: linear-gradient(#64baff, #1675c4);
 }
 
 .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 15px;
+    margin-top: 20px;
 }
 
-.gallery img {
-    width: 100%;
-    border: 3px solid #76b9e8;
-    cursor: pointer;
-    transition: transform 0.2s;
+.gallery-item {
+    background: #08264a;
+    border: 2px solid #76b9e8;
+    padding: 6px;
+    transition: transform 0.2s, border-color 0.2s;
 }
 
-.gallery img:hover {
+.gallery-item:hover {
     transform: scale(1.03);
+    border-color: #ffffff;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    cursor: pointer;
+}
+
+.item-label {
+    font-size: 12px;
+    color: #c8e5ff;
+    margin-top: 6px;
 }
 
 .caption {
-    color: #a9dfff;
+    color: #c8e5ff;
+    font-size: 14px;
     margin-bottom: 20px;
-}
-
-.music {
-    margin: 25px auto;
-    padding: 20px;
-    background: #08264a;
-    border: 1px solid #76b9e8;
-}
-
-audio {
-    width: 100%;
-    max-width: 500px;
 }
 
 #viewer {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(4, 15, 31, 0.94);
     justify-content: center;
     align-items: center;
     flex-direction: column;
@@ -108,25 +129,44 @@ audio {
 }
 
 #viewer img {
-    max-width: 95%;
-    max-height: 80vh;
+    max-width: 92%;
+    max-height: 75vh;
     border: 3px solid #76b9e8;
+    box-shadow: 0 0 20px rgba(118, 185, 232, 0.4);
+}
+
+#viewerCaption {
+    color: #a9dfff;
+    font-size: 15px;
+    margin-top: 12px;
+    letter-spacing: 1px;
 }
 
 #viewer button {
-    margin: 15px;
-    padding: 12px 25px;
-    background: #07519a;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: linear-gradient(#318bd0, #07519a);
     color: white;
     border: 2px solid #a9dfff;
     font-family: inherit;
+    font-weight: bold;
     cursor: pointer;
+}
+
+#viewer button:hover {
+    background: linear-gradient(#64baff, #1675c4);
 }
 
 .footer {
     font-size: 11px;
     color: #a9c8e5;
-    margin-top: 30px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+@media(max-width: 500px) {
+    .main { padding: 15px 12px; margin: 20px auto; }
+    h1 { font-size: 20px; }
 }
 </style>
 </head>
@@ -135,82 +175,89 @@ audio {
 
 <main class="main">
 
+<p class="subtitle">SONIC ADVENTURE: PARADISE</p>
 <h1>MEDIA GALLERY</h1>
-<p>SONIC ADVENTURE: PARADISE</p>
 
-<a class="back" href="index.html">BACK TO MAIN PAGE</a>
+<a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
 <hr>
 
-<h2>SCREENSHOTS & ARTWORK</h2>
-<p>Click on an image to enlarge it.</p>
+<h2>PROMOTIONAL ARTWORK &amp; ILLUSTRATIONS</h2>
+<p class="caption">Explore official project illustrations. Click on any image to enlarge it.</p>
 
 <div class="gallery">
 
-<img src="../assets/images/gallery/artwork0.png"
-     alt="Paradise Promo 1"
-     onclick="openImage(this)">
+    <div class="gallery-item">
+        <img src="../assets/images/gallery/artwork0.png"
+             alt="Promotional Art 01 — Sonic Adventure: Paradise"
+             onclick="openImage(this)">
+        <div class="item-label">PROMO ART 01</div>
+    </div>
 
-<img src="../assets/images/gallery/artwork.png"
-     alt="Paradise Promo 2"
-     onclick="openImage(this)">
+    <div class="gallery-item">
+        <img src="../assets/images/gallery/artwork.png"
+             alt="Promotional Art 02 — Sonic Adventure: Paradise"
+             onclick="openImage(this)">
+        <div class="item-label">PROMO ART 02</div>
+    </div>
 
-<img src="../assets/images/gallery/artwork1.png"
-     alt="Paradise Promo 3"
-     onclick="openImage(this)">
+    <div class="gallery-item">
+        <img src="../assets/images/gallery/artwork1.png"
+             alt="Promotional Art 03 — Sonic Adventure: Paradise"
+             onclick="openImage(this)">
+        <div class="item-label">PROMO ART 03</div>
+    </div>
 
-<img src="../assets/images/gallery/artwork2.png"
-     alt="Paradise Promo 4"
-     onclick="openImage(this)">
+    <div class="gallery-item">
+        <img src="../assets/images/gallery/artwork2.png"
+             alt="Promotional Art 04 — Sonic Adventure: Paradise"
+             onclick="openImage(this)">
+        <div class="item-label">PROMO ART 04</div>
+    </div>
 
-<img src="../assets/images/gallery/artwork5.png"
-     alt="Paradise Promo 5"
-     onclick="openImage(this)">
-    
-</div>
-
-<hr>
-
-<h2>SOUND & MUSIC</h2>
-
-<div class="music">
-<h3>SONIC ADVENTURE: PARADISE - MUSIC</h3>
-
-<p class="caption">Listen to music from the project.</p>
-
-<audio controls preload="none">
-    <source src="../assets/audio/SEGA!.mp3"
-            type="audio/mpeg">
-    Your browser does not support audio playback.
-</audio>
+    <div class="gallery-item">
+        <img src="../assets/images/gallery/artwork5.png"
+             alt="Promotional Art 05 — Sonic Adventure: Paradise"
+             onclick="openImage(this)">
+        <div class="item-label">PROMO ART 05</div>
+    </div>
 
 </div>
 
 <hr>
 
-<a class="back" href="index.html">BACK</a>
+<a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
 <p class="footer">
-SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
-NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    SONIC ADVENTURE: PARADISE<br>
+    SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+    NOT AFFILIATED WITH OR ENDORSED BY SEGA.
 </p>
 
 </main>
 
 <div id="viewer" onclick="closeImage()">
-    <img id="largeImage" src="" alt="Enlarged gallery image">
-    <button onclick="closeImage()">CLOSE</button>
+    <img id="largeImage" src="" alt="Enlarged gallery image" onclick="event.stopPropagation()">
+    <p id="viewerCaption"></p>
+    <button onclick="closeImage()">[ CLOSE ]</button>
 </div>
 
 <script>
 function openImage(img) {
     document.getElementById("largeImage").src = img.src;
+    document.getElementById("viewerCaption").textContent = img.alt;
     document.getElementById("viewer").style.display = "flex";
 }
 
 function closeImage() {
     document.getElementById("viewer").style.display = "none";
 }
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeImage();
+    }
+});
 </script>
 
 </body>
