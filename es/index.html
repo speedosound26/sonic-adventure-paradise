@@ -39,6 +39,12 @@ header, .intro, .footer { text-align: center; }
     max-width: 480px;
     height: auto;
     margin: 15px auto;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+a:hover .logo {
+    transform: scale(1.02);
+    filter: brightness(1.1);
 }
 
 .subtitle {
@@ -58,6 +64,30 @@ hr {
     margin: 25px 0;
 }
 
+.anniversary-box {
+    background: linear-gradient(135deg, #092b50, #165296);
+    border: 2px solid #ffd700;
+    padding: 16px;
+    margin: 20px 0;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    text-align: center;
+}
+
+.anniversary-title {
+    color: #ffd700;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.anniversary-text {
+    color: #e0f4ff;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin: 0;
+}
+
 .update {
     padding: 15px;
     background: #092b50;
@@ -71,7 +101,6 @@ hr {
     margin-top: 0;
 }
 
-/* Cuadro retro de historial de novedades */
 .whats-new-box {
     max-height: 110px;
     overflow-y: auto;
@@ -159,7 +188,6 @@ hr {
     text-decoration: underline;
 }
 
-/* Detalles retro del footer */
 .retro-counter {
     display: inline-block;
     background: #06152b;
@@ -175,6 +203,17 @@ hr {
     color: #64baff;
     font-weight: bold;
     letter-spacing: 2px;
+}
+
+.legal-box {
+    background: #08264a;
+    border: 1px solid #4d8cc4;
+    padding: 12px 15px;
+    margin-top: 15px;
+    color: #a9c8e5;
+    font-size: 10.5px;
+    line-height: 1.65;
+    text-align: center;
 }
 
 .footer {
@@ -199,9 +238,11 @@ hr {
 
 <header>
     <p class="subtitle">PROYECTO INSPIRADO EN SONIC TEAM</p>
-    <img src="../assets/images/paradise-logo.png"
-         alt="Sonic Adventure: Paradise"
-         class="logo">
+    <a href="../index.html" title="Volver a Selección de Idioma">
+        <img src="../assets/images/paradise-logo.png"
+             alt="Sonic Adventure: Paradise"
+             class="logo">
+    </a>
 
     <h1>SONIC ADVENTURE: PARADISE</h1>
     <p>Una nueva aventura comienza…</p>
@@ -213,6 +254,13 @@ hr {
 
 <hr>
 
+<div class="anniversary-box">
+    <p class="anniversary-title">★ ¡FELIZ ANIVERSARIO, SONIC ADVENTURE! (23.12.1998) ★</p>
+    <p class="anniversary-text">
+        Hoy celebramos el lanzamiento original del clásico que revolucionó los videojuegos en 1998 en la Sega Dreamcast. Sin este maravilloso juego, su inolvidable banda sonora, sus mundos llenos de vida y el arte de Yuji Uekawa, <strong>Sonic Adventure: Paradise</strong> jamás habría existido. ¡Gracias por inspirar toda una nueva aventura!
+    </p>
+</div>
+
 <section class="update">
     <h2>ÚLTIMAS NOVEDADES</h2>
     <p>¡Bienvenido al portal oficial de <strong>Sonic Adventure: Paradise</strong>!</p>
@@ -220,7 +268,7 @@ hr {
 
     <div class="whats-new-box">
         <div class="whats-new-item">
-            <span class="date-tag">23/12/2026</span> ¡Portal actualizado y versión en japonés disponible!<span class="new-badge">¡NUEVO!</span>
+            <span class="date-tag">23/12/2026</span> ¡Especial de aniversario de Sonic Adventure y versión japonesa disponible!<span class="new-badge">¡NUEVO!</span>
         </div>
         <div class="whats-new-item">
             <span class="date-tag">10/11/2026</span> Nuevo arte promocional publicado en X / Twitter.
@@ -278,7 +326,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>MULTIMEDIA</h3>
-        <p>Galería de capturas de pantalla, vídeos y arte conceptual.</p>
+        <p>Galería de arte promocional e ilustraciones del proyecto.</p>
     </div>
     <a class="go" href="media.html">[GO!]</a>
 </div>
@@ -324,16 +372,18 @@ hr {
 
     <p>SIGUE A SONIC ADVENTURE: PARADISE</p>
     <p>
-        <a class="language" href="https://x.com/SA1PARADISE" target="_blank">X / TWITTER</a>
+        <a class="language" href="https://x.com" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
         |
-        <a class="language" href="https://discord.gg/VgDSxyG85a" target="_blank">DISCORD</a>
+        <a class="language" href="https://discord.gg" target="_blank" rel="noopener noreferrer">DISCORD</a>
     </p>
 
-    <p>
-        RESOLUCIÓN RECOMENDADA: 800×600 O SUPERIOR<br>
-        SONIC ADVENTURE: PARADISE ES UN PROYECTO DE FANS INDEPENDIENTE.<br>
-        NO ESTÁ AFILIADO NI RESPALDADO POR SEGA.
-    </p>
+    <p>RESOLUCIÓN RECOMENDADA: 800×600 O SUPERIOR</p>
+
+    <div class="legal-box">
+        <strong>AVISO LEGAL Y DERECHOS DE AUTOR:</strong><br>
+        SONIC ADVENTURE: PARADISE ES UN PROYECTO DE FANS INDEPENDIENTE Y SIN FINES DE LUCRO, CREADO ÚNICAMENTE CON FINES EDUCATIVOS Y DE ENTRETENIMIENTO. NO ESTÁ AFILIADO, PATROCINADO NI RESPALDADO POR SEGA CORPORATION NI SONIC TEAM.<br><br>
+        «SONIC THE HEDGEHOG», «SONIC ADVENTURE», «DREAMCAST», «SONIC TEAM» Y TODOS LOS PERSONAJES, NOMBRES, LOGOTIPOS Y RECURSOS RELACIONADOS SON MARCAS REGISTRADAS Y PROPIEDAD INTELECTUAL DE © SEGA / © SONICTEAM, LTD. TODOS LOS DERECHOS RESERVADOS. NO SE PRETENDE INFRINGIR NINGÚN DERECHO DE AUTOR.
+    </div>
 </footer>
 
 </main>
