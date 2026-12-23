@@ -4,39 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sonic Adventure: Paradise</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
 <style>
 @font-face {
     font-family: "Impress";
     src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
-    font-weight: 400;
-    font-style: normal;
 }
 
+* { box-sizing: border-box; }
+
 body {
+    margin: 0;
+    padding: 20px 10px;
     background: #071c39;
     color: white;
     font-family: "Impress", Arial, sans-serif;
+}
+
+.main {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    background: #123d70;
+    border: 2px solid #76b9e8;
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+header, .intro, .footer { text-align: center; }
+
+.logo {
+    width: 90%;
+    max-width: 480px;
+    height: auto;
+    margin: 15px auto;
+}
+
+.subtitle {
+    color: #a9dfff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #75b9e8;
+    margin: 25px 0;
+}
+
+.update {
+    padding: 15px;
+    background: #092b50;
+    border: 1px solid #75b9e8;
+    margin: 20px 0;
+}
+
+.update h2, .section-heading {
+    color: #a9dfff;
+    letter-spacing: 2px;
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #75b9e8;
+}
+
+.section-info { flex: 1; }
+
+.section h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: white;
+}
+
+.section p {
+    margin: 0;
+    color: #c8e5ff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.go {
+    display: inline-block;
+    padding: 10px 17px;
+    min-width: 75px;
     text-align: center;
-    padding: 40px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: linear-gradient(#318bd0, #07519a);
+    border: 2px solid #a9dfff;
+}
+
+.go:hover {
+    background: linear-gradient(#64baff, #1675c4);
+}
+
+.language {
+    color: #a9dfff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #a9c8e5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media(max-width: 500px) {
+    .main { padding: 15px 10px; }
+    .section { align-items: flex-start; }
+    .section h3 { font-size: 16px; }
+    .section p { font-size: 12px; }
+    .go { min-width: 60px; padding: 9px; }
 }
 </style>
-
 </head>
 
 <body>
+<main class="main">
 
-<h1>SONIC ADVENTURE: PARADISE</h1>
-<h2>Welcome to Paradise!</h2>
+<header>
+    <p class="subtitle">SONIC TEAM INSPIRED PROJECT</p>
+    <img src="../assets/images/paradise-logo.png"
+         alt="Sonic Adventure: Paradise"
+         class="logo">
 
-<p>A new adventure begins...</p>
-<p>More information coming soon.</p>
+    <h1>SONIC ADVENTURE: PARADISE</h1>
+    <p>A new adventure begins...</p>
+    <a class="language" href="../es/index.html">ESPAÑOL</a>
+</header>
 
-<a href="../index.html" style="color:#a9dfff;">
-Return to language selection
-</a>
+<hr>
 
+<section class="update">
+    <h2>PROJECT UPDATE</h2>
+    <p>Welcome to Sonic Adventure: Paradise!</p>
+    <p>Discover the project, explore its features and follow its development.</p>
+</section>
+
+<hr>
+
+<h2 class="section-heading">PROJECT INFORMATION</h2>
+
+<div class="section">
+    <div class="section-info">
+        <h3>CHARACTERS</h3>
+        <p>Meet the characters of Sonic Adventure: Paradise.</p>
+    </div>
+    <a class="go" href="characters.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>ADVENTURE</h3>
+        <p>Discover the story and the world of this new adventure.</p>
+    </div>
+    <a class="go" href="adventure.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>ACTION STAGES</h3>
+        <p>Take a look at the stages and gameplay environments.</p>
+    </div>
+    <a class="go" href="action-stages.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>BOSS BATTLE</h3>
+        <p>Discover the challenges and boss encounters.</p>
+    </div>
+    <a class="go" href="boss-battle.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>CHAO WORLD</h3>
+        <p>Explore the world of Chao and its secrets.</p>
+    </div>
+    <a class="go" href="chao-world.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>MEDIA</h3>
+        <p>View screenshots, videos and project artwork.</p>
+    </div>
+    <a class="go" href="media.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>SOUND & MUSIC</h3>
+        <p>Discover the sounds and music of Paradise.</p>
+    </div>
+    <a class="go" href="sound-music.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>PROJECT UPDATES</h3>
+        <p>Read the latest news and development updates.</p>
+    </div>
+    <a class="go" href="project-updates.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>DOWNLOADS</h3>
+        <p>Find available project downloads and resources.</p>
+    </div>
+    <a class="go" href="downloads.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>ABOUT THE PROJECT</h3>
+        <p>Learn more about Sonic Adventure: Paradise.</p>
+    </div>
+    <a class="go" href="about.html">[GO!]</a>
+</div>
+
+<hr>
+
+<footer class="footer">
+    <p>FOLLOW SONIC ADVENTURE: PARADISE</p>
+    <p>
+        <a class="language" href="https://x.com/SA1PARADISE">X / TWITTER</a>
+        |
+        <a class="language" href="https://discord.gg/VgDSxyG85a">DISCORD</a>
+    </p>
+
+    <p>
+        SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+        NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    </p>
+</footer>
+
+</main>
 </body>
 </html>
