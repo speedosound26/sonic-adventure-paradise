@@ -1,6 +1,6 @@
 const sapThemes = {
     default: { dark: "#071c39", main: "#123d70", card: "#08264a", border: "#76b9e8", accent: "#a9dfff", top: "#318bd0", bottom: "#07519a" },
-    sonic:   { dark: "#041e42", main: "#0d4fa8", card: "#072f66", border: "#5ce1ff", accent: "#b3f0ff", top: "#1e90ff", bottom: "#0052cc" },
+    sonic:   { dark: "#021836", main: "#0b57c2", card: "#053375", border: "#4ce6ff", accent: "#b3f3ff", top: "#1e90ff", bottom: "#0052cc" },
     tails:   { dark: "#3b2300", main: "#7a4900", card: "#4f2f00", border: "#ffbe4d", accent: "#ffe099", top: "#f09800", bottom: "#9e5e00" },
     knuckles:{ dark: "#380707", main: "#731414", card: "#4a0a0a", border: "#ff7070", accent: "#ffb3b3", top: "#d92626", bottom: "#850d0d" },
     amy:     { dark: "#3b0b22", main: "#781b48", card: "#4f0f2e", border: "#ff8cc6", accent: "#ffc2e0", top: "#e64595", bottom: "#941956" },
