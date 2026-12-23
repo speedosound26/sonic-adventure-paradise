@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -20,7 +19,7 @@ body {
     padding: 20px 10px;
     background: #071c39;
     color: white;
-    font-family: "Impress", Arial, sans-serif;
+    font-family: "Impress", "Trebuchet MS", Arial, sans-serif;
 }
 
 .main {
@@ -69,6 +68,45 @@ hr {
 .update h2, .section-heading {
     color: #a9dfff;
     letter-spacing: 2px;
+    margin-top: 0;
+}
+
+/* Cuadro retro de historial de novedades */
+.whats-new-box {
+    max-height: 110px;
+    overflow-y: auto;
+    background: #061d38;
+    border: 1px inset #75b9e8;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.whats-new-item {
+    border-bottom: 1px dotted #2c649c;
+    padding: 3px 0;
+}
+
+.whats-new-item:last-child {
+    border-bottom: none;
+}
+
+.date-tag {
+    color: #a9dfff;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.new-badge {
+    background: #ff4500;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    margin-left: 6px;
+    border: 1px solid #ffae8f;
+    vertical-align: middle;
 }
 
 .section {
@@ -117,6 +155,28 @@ hr {
     font-size: 13px;
 }
 
+.language:hover {
+    text-decoration: underline;
+}
+
+/* Detalles retro del footer */
+.retro-counter {
+    display: inline-block;
+    background: #06152b;
+    border: 1px solid #75b9e8;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    color: #e0f4ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.counter-num {
+    color: #64baff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
 .footer {
     margin-top: 30px;
     color: #a9c8e5;
@@ -144,34 +204,49 @@ hr {
          class="logo">
 
     <h1>SONIC ADVENTURE: PARADISE</h1>
-    <p>Una nueva aventura comienza...</p>
+    <p>Una nueva aventura comienza…</p>
+
     <a class="language" href="../en/index.html">ENGLISH</a>
+    |
+    <a class="language" href="../jp/index.html">日本語</a>
 </header>
 
 <hr>
 
 <section class="update">
-    <h2>ACTUALIZACIÓN DEL PROYECTO</h2>
-    <p>¡Te damos la bienvenida a Sonic Adventure: Paradise!</p>
-    <p>Descubre el proyecto, explora sus características y sigue su desarrollo.</p>
+    <h2>ÚLTIMAS NOVEDADES</h2>
+    <p>¡Bienvenido al portal oficial de <strong>Sonic Adventure: Paradise</strong>!</p>
+    <p>Explora el proyecto, descubre sus novedades y sigue de cerca el desarrollo.</p>
+
+    <div class="whats-new-box">
+        <div class="whats-new-item">
+            <span class="date-tag">23/12/2026</span> ¡Portal actualizado y versión en japonés disponible!<span class="new-badge">¡NUEVO!</span>
+        </div>
+        <div class="whats-new-item">
+            <span class="date-tag">10/11/2026</span> Nuevo arte promocional publicado en X / Twitter.
+        </div>
+        <div class="whats-new-item">
+            <span class="date-tag">18/10/2026</span> ¡Comienza el proyecto! Apertura del portal web.
+        </div>
+    </div>
 </section>
 
 <hr>
 
-<h2 class="section-heading">INFORMACIÓN DEL PROYECTO</h2>
+<h2 class="section-heading">SECCIONES DEL PORTAL</h2>
 
 <div class="section">
     <div class="section-info">
         <h3>PERSONAJES</h3>
-        <p>Conoce a los personajes de Sonic Adventure: Paradise.</p>
+        <p>Conoce a Sonic y a todos los protagonistas de Sonic Adventure: Paradise.</p>
     </div>
     <a class="go" href="characters.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>AVENTURA</h3>
-        <p>Descubre la historia y el mundo de esta nueva aventura.</p>
+        <h3>HISTORIA Y CAMPOS DE AVENTURA</h3>
+        <p>Descubre la trama y explora Station Square, Mystic Ruins y el Egg Carrier.</p>
     </div>
     <a class="go" href="adventure.html">[GO!]</a>
 </div>
@@ -179,7 +254,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>FASES DE ACCIÓN</h3>
-        <p>Explora los escenarios y entornos jugables.</p>
+        <p>Recorre los escenarios principales y conoce las mecánicas de juego.</p>
     </div>
     <a class="go" href="action-stages.html">[GO!]</a>
 </div>
@@ -187,15 +262,15 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>BATALLAS CONTRA JEFES</h3>
-        <p>Descubre los desafíos y enfrentamientos contra jefes.</p>
+        <p>Enfréntate a Chaos y a las creaciones del Dr. Eggman en combates épicos.</p>
     </div>
     <a class="go" href="boss-battle.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>CHAO WORLD</h3>
-        <p>Explora el mundo de los Chao y sus secretos.</p>
+        <h3>JARDÍN CHAO</h3>
+        <p>Cría a tus propios Chao, participa en carreras y descubre sus secretos.</p>
     </div>
     <a class="go" href="chao-world.html">[GO!]</a>
 </div>
@@ -203,7 +278,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>MULTIMEDIA</h3>
-        <p>Galería de imágenes, vídeos y arte del proyecto.</p>
+        <p>Galería de capturas de pantalla, vídeos y arte conceptual.</p>
     </div>
     <a class="go" href="media.html">[GO!]</a>
 </div>
@@ -211,15 +286,15 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>SONIDO Y MÚSICA</h3>
-        <p>Descubre los sonidos y la música de Paradise.</p>
+        <p>Escucha la banda sonora, voces y efectos clásicos de Paradise.</p>
     </div>
     <a class="go" href="sound-music.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>ACTUALIZACIONES</h3>
-        <p>Lee las últimas noticias y novedades del desarrollo.</p>
+        <h3>DIARIO DE DESARROLLO</h3>
+        <p>Lee las últimas noticias, avances técnicos y novedades del equipo.</p>
     </div>
     <a class="go" href="project-updates.html">[GO!]</a>
 </div>
@@ -227,7 +302,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>DESCARGAS</h3>
-        <p>Encuentra las descargas y recursos disponibles.</p>
+        <p>Fondos de pantalla, iconos y recursos oficiales disponibles.</p>
     </div>
     <a class="go" href="downloads.html">[GO!]</a>
 </div>
@@ -235,7 +310,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>SOBRE EL PROYECTO</h3>
-        <p>Conoce más acerca de Sonic Adventure: Paradise.</p>
+        <p>Información general, preguntas frecuentes y créditos de Sonic Adventure: Paradise.</p>
     </div>
     <a class="go" href="about.html">[GO!]</a>
 </div>
@@ -243,14 +318,19 @@ hr {
 <hr>
 
 <footer class="footer">
+    <div class="retro-counter">
+        ERES EL VISITANTE NÚMERO <span class="counter-num">001998</span>
+    </div>
+
     <p>SIGUE A SONIC ADVENTURE: PARADISE</p>
     <p>
-        <a class="language" href="https://x.com/SA1PARADISE">X / TWITTER</a>
+        <a class="language" href="https://x.com/SA1PARADISE" target="_blank">X / TWITTER</a>
         |
-        <a class="language" href="https://discord.gg/VgDSxyG85a">DISCORD</a>
+        <a class="language" href="https://discord.gg/VgDSxyG85a" target="_blank">DISCORD</a>
     </p>
 
     <p>
+        RESOLUCIÓN RECOMENDADA: 800×600 O SUPERIOR<br>
         SONIC ADVENTURE: PARADISE ES UN PROYECTO DE FANS INDEPENDIENTE.<br>
         NO ESTÁ AFILIADO NI RESPALDADO POR SEGA.
     </p>
