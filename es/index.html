@@ -4,39 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sonic Adventure: Paradise</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
 <style>
 @font-face {
     font-family: "Impress";
     src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
-    font-weight: 400;
-    font-style: normal;
 }
 
+* { box-sizing: border-box; }
+
 body {
+    margin: 0;
+    padding: 20px 10px;
     background: #071c39;
     color: white;
     font-family: "Impress", Arial, sans-serif;
+}
+
+.main {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    background: #123d70;
+    border: 2px solid #76b9e8;
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+header, .intro, .footer { text-align: center; }
+
+.logo {
+    width: 90%;
+    max-width: 480px;
+    height: auto;
+    margin: 15px auto;
+}
+
+.subtitle {
+    color: #a9dfff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #75b9e8;
+    margin: 25px 0;
+}
+
+.update {
+    padding: 15px;
+    background: #092b50;
+    border: 1px solid #75b9e8;
+    margin: 20px 0;
+}
+
+.update h2, .section-heading {
+    color: #a9dfff;
+    letter-spacing: 2px;
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #75b9e8;
+}
+
+.section-info { flex: 1; }
+
+.section h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: white;
+}
+
+.section p {
+    margin: 0;
+    color: #c8e5ff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.go {
+    display: inline-block;
+    padding: 10px 17px;
+    min-width: 75px;
     text-align: center;
-    padding: 40px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: linear-gradient(#318bd0, #07519a);
+    border: 2px solid #a9dfff;
+}
+
+.go:hover {
+    background: linear-gradient(#64baff, #1675c4);
+}
+
+.language {
+    color: #a9dfff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #a9c8e5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media(max-width: 500px) {
+    .main { padding: 15px 10px; }
+    .section { align-items: flex-start; }
+    .section h3 { font-size: 16px; }
+    .section p { font-size: 12px; }
+    .go { min-width: 60px; padding: 9px; }
 }
 </style>
-
 </head>
 
 <body>
+<main class="main">
 
-<h1>SONIC ADVENTURE: PARADISE</h1>
-<h2>¡Bienvenido a Paradise!</h2>
+<header>
+    <p class="subtitle">PROYECTO INSPIRADO EN SONIC TEAM</p>
+    <img src="../assets/images/paradise-logo.png"
+         alt="Sonic Adventure: Paradise"
+         class="logo">
 
-<p>Una nueva aventura comienza...</p>
-<p>Más información próximamente.</p>
+    <h1>SONIC ADVENTURE: PARADISE</h1>
+    <p>Una nueva aventura comienza...</p>
+    <a class="language" href="../en/index.html">ENGLISH</a>
+</header>
 
-<a href="../index.html" style="color:#a9dfff;">
-Volver al selector de idioma
-</a>
+<hr>
 
+<section class="update">
+    <h2>ACTUALIZACIÓN DEL PROYECTO</h2>
+    <p>¡Te damos la bienvenida a Sonic Adventure: Paradise!</p>
+    <p>Descubre el proyecto, explora sus características y sigue su desarrollo.</p>
+</section>
+
+<hr>
+
+<h2 class="section-heading">INFORMACIÓN DEL PROYECTO</h2>
+
+<div class="section">
+    <div class="section-info">
+        <h3>PERSONAJES</h3>
+        <p>Conoce a los personajes de Sonic Adventure: Paradise.</p>
+    </div>
+    <a class="go" href="characters.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>AVENTURA</h3>
+        <p>Descubre la historia y el mundo de esta nueva aventura.</p>
+    </div>
+    <a class="go" href="adventure.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>FASES DE ACCIÓN</h3>
+        <p>Explora los escenarios y entornos jugables.</p>
+    </div>
+    <a class="go" href="action-stages.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>BATALLAS CONTRA JEFES</h3>
+        <p>Descubre los desafíos y enfrentamientos contra jefes.</p>
+    </div>
+    <a class="go" href="boss-battle.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>CHAO WORLD</h3>
+        <p>Explora el mundo de los Chao y sus secretos.</p>
+    </div>
+    <a class="go" href="chao-world.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>MULTIMEDIA</h3>
+        <p>Galería de imágenes, vídeos y arte del proyecto.</p>
+    </div>
+    <a class="go" href="media.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>SONIDO Y MÚSICA</h3>
+        <p>Descubre los sonidos y la música de Paradise.</p>
+    </div>
+    <a class="go" href="sound-music.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>ACTUALIZACIONES</h3>
+        <p>Lee las últimas noticias y novedades del desarrollo.</p>
+    </div>
+    <a class="go" href="project-updates.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>DESCARGAS</h3>
+        <p>Encuentra las descargas y recursos disponibles.</p>
+    </div>
+    <a class="go" href="downloads.html">[GO!]</a>
+</div>
+
+<div class="section">
+    <div class="section-info">
+        <h3>SOBRE EL PROYECTO</h3>
+        <p>Conoce más acerca de Sonic Adventure: Paradise.</p>
+    </div>
+    <a class="go" href="about.html">[GO!]</a>
+</div>
+
+<hr>
+
+<footer class="footer">
+    <p>SIGUE A SONIC ADVENTURE: PARADISE</p>
+    <p>
+        <a class="language" href="https://x.com/SA1PARADISE">X / TWITTER</a>
+        |
+        <a class="language" href="https://discord.gg/VgDSxyG85a">DISCORD</a>
+    </p>
+
+    <p>
+        SONIC ADVENTURE: PARADISE ES UN PROYECTO DE FANS INDEPENDIENTE.<br>
+        NO ESTÁ AFILIADO NI RESPALDADO POR SEGA.
+    </p>
+</footer>
+
+</main>
 </body>
 </html>
