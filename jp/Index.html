@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -20,7 +19,7 @@ body {
     padding: 20px 10px;
     background: #071c39;
     color: white;
-    font-family: "Impress", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 .main {
@@ -69,6 +68,45 @@ hr {
 .update h2, .section-heading {
     color: #a9dfff;
     letter-spacing: 2px;
+    margin-top: 0;
+}
+
+/* Cuadro retro de historial de actualizaciones */
+.whats-new-box {
+    max-height: 110px;
+    overflow-y: auto;
+    background: #061d38;
+    border: 1px inset #75b9e8;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.whats-new-item {
+    border-bottom: 1px dotted #2c649c;
+    padding: 3px 0;
+}
+
+.whats-new-item:last-child {
+    border-bottom: none;
+}
+
+.date-tag {
+    color: #a9dfff;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.new-badge {
+    background: #ff4500;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    margin-left: 6px;
+    border: 1px solid #ffae8f;
+    vertical-align: middle;
 }
 
 .section {
@@ -116,6 +154,28 @@ hr {
     font-size: 13px;
 }
 
+.language:hover {
+    text-decoration: underline;
+}
+
+/* Detalles retro del footer */
+.retro-counter {
+    display: inline-block;
+    background: #06152b;
+    border: 1px solid #75b9e8;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+    color: #e0f4ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.counter-num {
+    color: #64baff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
 .footer {
     margin-top: 30px;
     color: #a9c8e5;
@@ -144,7 +204,7 @@ hr {
          class="logo">
 
     <h1>ソニックアドベンチャー：パラダイス</h1>
-    <p>新たな冒険が始まる...</p>
+    <p>新たな冒険が始まる…</p>
 
     <a class="language" href="../en/index.html">ENGLISH</a>
     |
@@ -154,27 +214,39 @@ hr {
 <hr>
 
 <section class="update">
-    <h2>プロジェクト最新情報</h2>
-    <p>ソニックアドベンチャー：パラダイスへようこそ！</p>
-    <p>プロジェクトの内容や新機能、開発の最新情報をチェックしよう！</p>
+    <h2>【インフォメーション】</h2>
+    <p>『ソニックアドベンチャー：パラダイス』公式サイトへようこそ！</p>
+    <p>ゲーム内容や最新の開発状況を随時公開中！</p>
+
+    <div class="whats-new-box">
+        <div class="whats-new-item">
+            <span class="date-tag">2026.12.23</span> 日本語版公式サイトを公開しました！<span class="new-badge">NEW!</span>
+        </div>
+        <div class="whats-new-item">
+            <span class="date-tag">2026.11.10</span> 公式X（旧Twitter）にてアートワークを公開！
+        </div>
+        <div class="whats-new-item">
+            <span class="date-tag">2026.10.18</span> プロジェクト始動！ティザーサイト公開。
+        </div>
+    </div>
 </section>
 
 <hr>
 
-<h2 class="section-heading">プロジェクト情報</h2>
+<h2 class="section-heading">【コンテンツ一覧】</h2>
 
 <div class="section">
     <div class="section-info">
         <h3>キャラクター</h3>
-        <p>登場キャラクターを紹介します。</p>
+        <p>ソニックをはじめとする登場キャラクターたちを紹介！</p>
     </div>
     <a class="go" href="characters.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>アドベンチャー</h3>
-        <p>物語と冒険の世界を紹介します。</p>
+        <h3>ストーリー</h3>
+        <p>物語のあらすじと冒険の舞台を紹介します。</p>
     </div>
     <a class="go" href="adventure.html">[GO!]</a>
 </div>
@@ -182,7 +254,7 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>アクションステージ</h3>
-        <p>ステージやゲームプレイをチェックしよう！</p>
+        <p>多彩なステージやゲームシステムをチェックしよう！</p>
     </div>
     <a class="go" href="action-stages.html">[GO!]</a>
 </div>
@@ -190,15 +262,15 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>ボスバトル</h3>
-        <p>強敵との戦いとチャレンジを紹介します。</p>
+        <p>立ちはだかる強敵とのバトルや攻略のヒントを紹介！</p>
     </div>
     <a class="go" href="boss-battle.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>チャオワールド</h3>
-        <p>チャオたちの世界と秘密を探検しよう！</p>
+        <h3>チャオガーデン</h3>
+        <p>不思議な生き物「チャオ」の育成や秘密を探検しよう！</p>
     </div>
     <a class="go" href="chao-world.html">[GO!]</a>
 </div>
@@ -206,23 +278,23 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>メディア</h3>
-        <p>スクリーンショット、動画、アートワークを公開！</p>
+        <p>スクリーンショット、ムービー、設定資料などを公開！</p>
     </div>
     <a class="go" href="media.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>サウンド＆ミュージック</h3>
-        <p>パラダイスのサウンドと音楽を紹介します。</p>
+        <h3>サウンド</h3>
+        <p>パラダイスを彩るBGMやボイス、効果音を紹介！</p>
     </div>
     <a class="go" href="sound-music.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>開発アップデート</h3>
-        <p>開発の最新ニュースをチェックしよう！</p>
+        <h3>開発日記</h3>
+        <p>制作スタッフによる開発の最新アップデートをお届け！</p>
     </div>
     <a class="go" href="project-updates.html">[GO!]</a>
 </div>
@@ -230,15 +302,15 @@ hr {
 <div class="section">
     <div class="section-info">
         <h3>ダウンロード</h3>
-        <p>公開中のファイルやリソースはこちら。</p>
+        <p>壁紙やアイコン、公開中のファイルはこちら。</p>
     </div>
     <a class="go" href="downloads.html">[GO!]</a>
 </div>
 
 <div class="section">
     <div class="section-info">
-        <h3>プロジェクトについて</h3>
-        <p>ソニックアドベンチャー：パラダイスについて。</p>
+        <h3>このサイトについて</h3>
+        <p>『ソニックアドベンチャー：パラダイス』の概要と注意事項。</p>
     </div>
     <a class="go" href="about.html">[GO!]</a>
 </div>
@@ -246,16 +318,20 @@ hr {
 <hr>
 
 <footer class="footer">
+    <div class="retro-counter">
+        あなたは <span class="counter-num">001998</span> 人目の訪問者です
+    </div>
+
     <p>SONIC ADVENTURE: PARADISE</p>
     <p>
-        <a class="language" href="https://x.com/SA1PARADISE">X / TWITTER</a>
+        <a class="language" href="https://x.com/SA1PARADISE" target="_blank">X / TWITTER</a>
         |
-        <a class="language" href="https://discord.gg/VgDSxyG85a">DISCORD</a>
+        <a class="language" href="https://discord.gg/VgDSxyG85a" target="_blank">DISCORD</a>
     </p>
 
     <p>
-        本プロジェクトは独立したファンプロジェクトです。<br>
-        SEGAとは一切関係ありません。
+        推奨解像度：800×600以上<br>
+        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
     </p>
 </footer>
 
