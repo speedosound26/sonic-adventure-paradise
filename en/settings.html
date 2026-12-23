@@ -251,6 +251,13 @@ let voiceLang = localStorage.getItem("sap_voice_lang") || "en";
 let currentTheme = localStorage.getItem("sap_theme") || "sonic";
 
 const themes = {
+    default: {
+        name: "NARRATOR (DEFAULT)",
+        dark: "#071c39", main: "#123d70", card: "#08264a",
+        border: "#76b9e8", accent: "#a9dfff", top: "#318bd0", bottom: "#07519a",
+        en: '"Options: You can customize various options."',
+        jp: '「オプション：各種設定を変更できます。」'
+    },
     sonic: {
         name: "SONIC THE HEDGEHOG",
         dark: "#071c39", main: "#123d70", card: "#08264a",
