@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Settings - Sonic Adventure: Paradise</title>
-
 <link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
 <style>
@@ -15,244 +13,242 @@
     src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
 }
 
-* {
-    box-sizing: border-box;
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    color: white;
-    font-family: "Impress", "Trebuchet MS", Arial, sans-serif;
-    text-align: center;
-    background-color: #071c39;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
     background-image: url("../assets/images/background.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
+    text-align: center;
+    transition: background-color 0.3s;
 }
 
 .main {
-    width: 92%;
-    max-width: 950px;
-    margin: 40px auto;
+    width: 95%;
+    max-width: 850px;
+    margin: 20px auto;
     padding: 25px;
-    background: #123d70;
-    border: 2px solid #76b9e8;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
     box-shadow: 0 0 0 5px #06152b;
+    transition: background 0.3s, border-color 0.3s;
 }
 
 .subtitle {
-    color: #a9dfff;
+    color: var(--accent-text);
     letter-spacing: 2px;
     font-size: 12px;
-    margin-bottom: 5px;
 }
 
 h1, h2 {
-    color: #a9dfff;
+    color: var(--accent-text);
     letter-spacing: 2px;
-}
-
-h1 {
-    font-size: 26px;
-    margin-top: 5px;
-}
-
-h2 {
-    font-size: 18px;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid #75b9e8;
-    margin: 30px 0;
+    border-top: 1px solid var(--border-color);
+    margin: 25px 0;
 }
 
 .back {
     display: inline-block;
     padding: 10px 22px;
-    margin: 15px 0;
-    background: linear-gradient(#318bd0, #07519a);
-    border: 2px solid #a9dfff;
+    margin: 10px 0;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
     color: white;
     text-decoration: none;
     font-weight: bold;
     font-size: 14px;
 }
 
-.back:hover {
-    background: linear-gradient(#64baff, #1675c4);
-}
-
-.settings-section {
-    margin: 20px auto;
-    padding: 20px;
-    background: #08264a;
-    border: 1px solid #76b9e8;
-    text-align: left;
-}
-
-.settings-section h2 {
-    text-align: center;
-    margin-top: 0;
+.voice-toggle {
+    display: inline-flex;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
     margin-bottom: 20px;
 }
 
-.setting {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 5px;
-    border-bottom: 1px solid rgba(169, 223, 255, 0.25);
-}
-
-.setting:last-child {
-    border-bottom: none;
-}
-
-.setting-info {
-    flex: 1;
-}
-
-.setting-name {
-    display: block;
-    font-size: 15px;
-    color: white;
-}
-
-.setting-description {
-    display: block;
-    font-size: 12px;
-    color: #a9c8e5;
-    margin-top: 5px;
-}
-
-/* Toggle switches */
-
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 48px;
-    height: 25px;
-    flex-shrink: 0;
-}
-
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
-    background: #354d68;
-    border: 1px solid #a9dfff;
-    transition: .25s;
-}
-
-.slider:before {
-    content: "";
-    position: absolute;
-    width: 17px;
-    height: 17px;
-    left: 3px;
-    bottom: 3px;
-    background: white;
-    transition: .25s;
-}
-
-.switch input:checked + .slider {
-    background: #087bd0;
-}
-
-.switch input:checked + .slider:before {
-    transform: translateX(23px);
-}
-
-.switch input:focus-visible + .slider {
-    outline: 3px solid white;
-    outline-offset: 3px;
-}
-
-.slider.round {
-    border-radius: 25px;
-}
-
-.slider.round:before {
-    border-radius: 50%;
-}
-
-.status {
-    color: #a9dfff;
-    text-align: center;
-    font-size: 12px;
-    min-height: 18px;
-    margin-top: 15px;
-}
-
-.reset-button {
-    display: block;
-    margin: 15px auto 5px;
-    padding: 12px 24px;
+.voice-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
     color: white;
     font-family: inherit;
     font-weight: bold;
-    font-size: 13px;
-    background: linear-gradient(#318bd0, #07519a);
-    border: 2px solid #a9dfff;
     cursor: pointer;
 }
 
-.reset-button:hover {
-    background: linear-gradient(#64baff, #1675c4);
+.voice-btn.active {
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    color: #ffd700;
+}
+
+.char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.char-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.char-card:hover {
+    transform: scale(1.03);
+    border-color: #ffffff;
+}
+
+.char-card.selected {
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 2px solid white;
+}
+
+.char-name {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.char-quote {
+    font-size: 12.5px;
+    color: #e0f4ff;
+    font-style: italic;
+    min-height: 36px;
+}
+
+.status-bar {
+    background: #06152b;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    margin-top: 20px;
+    color: #ffd700;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.settings-section {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 18px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.setting-option:last-child {
+    border-bottom: none;
+}
+
+.setting-description {
+    font-size: 12px;
+    color: #c8e5ff;
+    margin-top: 4px;
+}
+
+.setting-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #ffd700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.system-info {
+    background: #06152b;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.reset-btn {
+    padding: 11px 22px;
+    margin-top: 15px;
+    background: linear-gradient(#b83b3b, #741515);
+    border: 2px solid #ffaaaa;
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .footer {
     font-size: 11px;
     color: #a9c8e5;
     margin-top: 25px;
-    line-height: 1.8;
 }
 
-/* USER SETTINGS EFFECTS */
+/* Additional preferences */
+
+body.compact-mode .main {
+    padding: 15px;
+}
+
+body.compact-mode .char-card {
+    padding: 9px;
+}
 
 body.large-text {
     font-size: 115%;
 }
 
+body.large-text .char-quote,
+body.large-text .setting-description {
+    font-size: 15px;
+}
+
 body.high-contrast {
     color: #ffffff;
-    background-color: #000;
 }
 
-body.high-contrast .main {
-    background: #00152c;
-    border: 3px solid #fff;
-}
-
+body.high-contrast .char-card,
 body.high-contrast .settings-section {
-    background: #000;
-    border: 2px solid #fff;
+    border-width: 3px;
 }
 
+body.high-contrast .char-quote,
 body.high-contrast .setting-description {
-    color: #fff;
-}
-
-body.compact-mode .main {
-    max-width: 750px;
-    padding: 15px;
-}
-
-body.compact-mode .settings-section {
-    padding: 12px;
-}
-
-body.compact-mode .setting {
-    padding: 9px 5px;
+    color: #ffffff;
 }
 
 body.reduce-motion *,
@@ -263,260 +259,490 @@ body.reduce-motion *::after {
     scroll-behavior: auto !important;
 }
 
-@media(max-width: 500px) {
+@media (max-width: 500px) {
     .main {
-        padding: 15px 12px;
-        margin: 20px auto;
+        padding: 15px;
     }
 
-    h1 {
-        font-size: 21px;
+    .char-grid {
+        grid-template-columns: 1fr;
     }
 
-    .setting {
-        gap: 8px;
+    .voice-btn {
+        padding: 10px 12px;
+        font-size: 12px;
     }
 
-    .setting-name {
-        font-size: 13px;
-    }
-
-    .setting-description {
-        font-size: 11px;
+    .setting-option {
+        gap: 10px;
     }
 }
 </style>
 </head>
 
 <body>
-
 <main class="main">
 
-<p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>SYSTEM OPTIONS &amp; THEMES</h1>
 
-<h1>SETTINGS</h1>
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
-<p class="setting-description" style="text-align:center;">
-Customize your website experience.
-</p>
+    <hr>
 
-<a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
-
-<hr>
-
-<!-- DISPLAY -->
-
-<section class="settings-section">
-
-<h2>DISPLAY</h2>
-
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">Compact Mode</span>
-        <span class="setting-description">
-            Use a smaller and more compact website layout.
-        </span>
+    <h2>VOICE LANGUAGE</h2>
+    <div class="voice-toggle">
+        <button id="btn-en" class="voice-btn active" onclick="setVoiceLang('en')">ENGLISH</button>
+        <button id="btn-jp" class="voice-btn" onclick="setVoiceLang('jp')">日本語 (JAPANESE)</button>
     </div>
 
-    <label class="switch">
-        <input type="checkbox" id="compactMode">
-        <span class="slider round"></span>
-    </label>
-</div>
+    <h2>SELECT CHARACTER THEME</h2>
+    <p style="font-size: 13px; color: #c8e5ff;">
+        Choose a character to customize the portal colors and hear their voice line!
+    </p>
 
-</section>
+    <div class="char-grid">
 
-<!-- ACCESSIBILITY -->
+        <!-- NARRATOR -->
+        <div class="char-card" id="card-default" onclick="selectCharacter('default')">
+            <div class="color-dot" style="background: #76b9e8;"></div>
+            <div class="char-name">NARRATOR</div>
+            <div class="char-quote" id="quote-default">
+                "Options: You can customize various options."
+            </div>
+        </div>
 
-<section class="settings-section">
+        <!-- SONIC -->
+        <div class="char-card" id="card-sonic" onclick="selectCharacter('sonic')">
+            <div class="color-dot" style="background: #1760b8;"></div>
+            <div class="char-name">SONIC THE HEDGEHOG</div>
+            <div class="char-quote" id="quote-sonic">
+                "Aw yeah! This is happenin'!"
+            </div>
+        </div>
 
-<h2>ACCESSIBILITY</h2>
+        <!-- TAILS -->
+        <div class="char-card" id="card-tails" onclick="selectCharacter('tails')">
+            <div class="color-dot" style="background: #e68a00;"></div>
+            <div class="char-name">MILES "TAILS" PROWER</div>
+            <div class="char-quote" id="quote-tails">
+                "I can do it! Watch me!"
+            </div>
+        </div>
 
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">Larger Text</span>
-        <span class="setting-description">
-            Increase the general text size.
-        </span>
+        <!-- KNUCKLES -->
+        <div class="char-card" id="card-knuckles" onclick="selectCharacter('knuckles')">
+            <div class="color-dot" style="background: #cc1a1a;"></div>
+            <div class="char-name">KNUCKLES THE ECHIDNA</div>
+            <div class="char-quote" id="quote-knuckles">
+                "Here I come, rougher than the rest of them!"
+            </div>
+        </div>
+
+        <!-- AMY -->
+        <div class="char-card" id="card-amy" onclick="selectCharacter('amy')">
+            <div class="color-dot" style="background: #e64d8a;"></div>
+            <div class="char-name">AMY ROSE</div>
+            <div class="char-quote" id="quote-amy">
+                "My sweet passion! Leave it to me!"
+            </div>
+        </div>
+
+        <!-- BIG -->
+        <div class="char-card" id="card-big" onclick="selectCharacter('big')">
+            <div class="color-dot" style="background: #6b3fa0;"></div>
+            <div class="char-name">BIG THE CAT</div>
+            <div class="char-quote" id="quote-big">
+                "Froggy, where are you?"
+            </div>
+        </div>
+
+        <!-- GAMMA -->
+        <div class="char-card" id="card-gamma" onclick="selectCharacter('gamma')">
+            <div class="color-dot" style="background: #5c6670;"></div>
+            <div class="char-name">E-102 GAMMA</div>
+            <div class="char-quote" id="quote-gamma">
+                "Target confirmed. Beginning mission."
+            </div>
+        </div>
+
     </div>
 
-    <label class="switch">
-        <input type="checkbox" id="largeText">
-        <span class="slider round"></span>
-    </label>
-</div>
-
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">High Contrast</span>
-        <span class="setting-description">
-            Improve contrast between text and backgrounds.
-        </span>
+    <div class="status-bar" id="statusBar">
+        CURRENT THEME: SONIC THE HEDGEHOG
     </div>
 
-    <label class="switch">
-        <input type="checkbox" id="highContrast">
-        <span class="slider round"></span>
-    </label>
-</div>
+    <audio id="voicePlayer" preload="none"></audio>
 
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">Reduce Motion</span>
-        <span class="setting-description">
-            Disable animations and transitions.
-        </span>
+    <hr>
+
+    <h2>DISPLAY OPTIONS</h2>
+
+    <div class="settings-section">
+
+        <div class="setting-option">
+            <div>
+                <strong>COMPACT MODE</strong>
+                <div class="setting-description">
+                    Reduces spacing and interface padding.
+                </div>
+            </div>
+            <input type="checkbox" id="compactMode">
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <strong>LARGER TEXT</strong>
+                <div class="setting-description">
+                    Increases the interface text size.
+                </div>
+            </div>
+            <input type="checkbox" id="largeText">
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <strong>HIGH CONTRAST</strong>
+                <div class="setting-description">
+                    Improves text and interface visibility.
+                </div>
+            </div>
+            <input type="checkbox" id="highContrast">
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <strong>REDUCE MOTION</strong>
+                <div class="setting-description">
+                    Disables interface transitions and animations.
+                </div>
+            </div>
+            <input type="checkbox" id="reduceMotion">
+        </div>
+
     </div>
 
-    <label class="switch">
-        <input type="checkbox" id="reduceMotion">
-        <span class="slider round"></span>
-    </label>
-</div>
+    <hr>
 
-</section>
+    <h2>SYSTEM INFORMATION</h2>
 
-<!-- SYSTEM -->
-
-<section class="settings-section">
-
-<h2>SYSTEM</h2>
-
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">Website Version</span>
-        <span class="setting-description">
-            Sonic Adventure: Paradise — Development Build
-        </span>
+    <div class="system-info">
+        <strong>PROJECT:</strong> SONIC ADVENTURE: PARADISE<br>
+        <strong>SECTION:</strong> SYSTEM SETTINGS<br>
+        <strong>INTERFACE:</strong> WEB PORTAL<br>
+        <strong>VERSION:</strong> PRE-RELEASE
     </div>
-</div>
 
-<div class="setting">
-    <div class="setting-info">
-        <span class="setting-name">Project Information</span>
-        <span class="setting-description">
-            An independent Sonic fan project.
-        </span>
-    </div>
-</div>
+    <hr>
 
-<button class="reset-button" id="resetSettings">
-    RESET ALL SETTINGS
-</button>
+    <h2>RESET PREFERENCES</h2>
+    <p style="font-size: 13px; color: #c8e5ff;">
+        Restore the additional display options to their default values.
+        Character theme and voice language will remain unchanged.
+    </p>
 
-<p class="status" id="saveStatus" aria-live="polite">
-    Settings are saved automatically.
-</p>
+    <button class="reset-btn" onclick="resetPreferences()">
+        RESET DISPLAY OPTIONS
+    </button>
 
-</section>
+    <hr>
 
-<hr>
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
-<a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
-
-<p class="footer">
-    SONIC ADVENTURE: PARADISE<br>
-    SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
-    NOT AFFILIATED WITH OR ENDORSED BY SEGA.
-</p>
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+        NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    </p>
 
 </main>
 
-<!-- EXISTING THEME SYSTEM -->
-<script src="../assets/theme.js"></script>
-
 <script>
-const STORAGE_KEY = "sap_user_settings";
+let voiceLang = localStorage.getItem("sap_voice_lang") || "en";
+let currentTheme = localStorage.getItem("sap_theme") || "sonic";
 
-const controls = {
-    compactMode: document.getElementById("compactMode"),
-    largeText: document.getElementById("largeText"),
-    highContrast: document.getElementById("highContrast"),
-    reduceMotion: document.getElementById("reduceMotion")
+const themes = {
+    default: {
+        name: "NARRATOR (DEFAULT)",
+        dark: "#071c39",
+        main: "#123d70",
+        card: "#08264a",
+        border: "#76b9e8",
+        accent: "#a9dfff",
+        top: "#318bd0",
+        bottom: "#07519a",
+        en: '"Options: You can customize various options."',
+        jp: '「オプション：各種設定を変更できます。」'
+    },
+
+    sonic: {
+        name: "SONIC THE HEDGEHOG",
+        dark: "#061b3b",
+        main: "#104b91",
+        card: "#082e63",
+        border: "#4d9cff",
+        accent: "#b9dcff",
+        top: "#2478d4",
+        bottom: "#06458f",
+        en: '"Aw yeah! This is happenin\'!"',
+        jp: '「お楽しみはこれからだぜ！」'
+    },
+
+    tails: {
+        name: 'MILES "TAILS" PROWER',
+        dark: "#3b2300",
+        main: "#7a4900",
+        card: "#4f2f00",
+        border: "#ffbe4d",
+        accent: "#ffe099",
+        top: "#f09800",
+        bottom: "#9e5e00",
+        en: '"I can do it! Watch me!"',
+        jp: '「僕だってやれるんだ！見ててね！」'
+    },
+
+    knuckles: {
+        name: "KNUCKLES THE ECHIDNA",
+        dark: "#380707",
+        main: "#731414",
+        card: "#4a0a0a",
+        border: "#ff7070",
+        accent: "#ffb3b3",
+        top: "#d92626",
+        bottom: "#850d0d",
+        en: '"Here I come, rougher than the rest of them!"',
+        jp: '「マスターエメラルドは俺が守る！」'
+    },
+
+    amy: {
+        name: "AMY ROSE",
+        dark: "#3b0b22",
+        main: "#781b48",
+        card: "#4f0f2e",
+        border: "#ff8cc6",
+        accent: "#ffc2e0",
+        top: "#e64595",
+        bottom: "#941956",
+        en: '"My sweet passion! Leave it to me!"',
+        jp: '「ソニック、待っててね！あたしに任せて！」'
+    },
+
+    big: {
+        name: "BIG THE CAT",
+        dark: "#1f0e38",
+        main: "#432273",
+        card: "#2b144d",
+        border: "#b88cff",
+        accent: "#dcc2ff",
+        top: "#7c47cc",
+        bottom: "#461e80",
+        en: '"Froggy, where are you?"',
+        jp: '「カエルくん、どこにいっちゃったのかなぁ？」'
+    },
+
+    gamma: {
+        name: "E-102 GAMMA",
+        dark: "#181c20",
+        main: "#363e47",
+        card: "#22272e",
+        border: "#a3b1bf",
+        accent: "#d4dee8",
+        top: "#687685",
+        bottom: "#39414a",
+        en: '"Target confirmed. Beginning mission."',
+        jp: '「ターゲット確認。ミッションを開始します。」'
+    }
 };
 
-const status = document.getElementById("saveStatus");
+const preferenceDefaults = {
+    compactMode: false,
+    largeText: false,
+    highContrast: false,
+    reduceMotion: false
+};
 
-function getSettings() {
+function applyTheme(charKey) {
+    if (!themes[charKey]) {
+        charKey = "sonic";
+    }
+
+    const t = themes[charKey];
+    const root = document.documentElement.style;
+
+    root.setProperty("--bg-dark", t.dark);
+    root.setProperty("--bg-main", t.main);
+    root.setProperty("--bg-card", t.card);
+    root.setProperty("--border-color", t.border);
+    root.setProperty("--accent-text", t.accent);
+    root.setProperty("--btn-top", t.top);
+    root.setProperty("--btn-bottom", t.bottom);
+
+    document.querySelectorAll(".char-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    document.getElementById("card-" + charKey).classList.add("selected");
+
+    document.getElementById("statusBar").textContent =
+        "CURRENT THEME: " + t.name;
+}
+
+function updateQuotes() {
+    Object.keys(themes).forEach(key => {
+        const quote = document.getElementById("quote-" + key);
+
+        if (quote) {
+            quote.textContent = themes[key][voiceLang];
+        }
+    });
+
+    document.getElementById("btn-en").classList.toggle(
+        "active",
+        voiceLang === "en"
+    );
+
+    document.getElementById("btn-jp").classList.toggle(
+        "active",
+        voiceLang === "jp"
+    );
+}
+
+function setVoiceLang(lang) {
+    if (lang !== "en" && lang !== "jp") return;
+
+    voiceLang = lang;
+    localStorage.setItem("sap_voice_lang", lang);
+    updateQuotes();
+}
+
+function selectCharacter(charKey) {
+    if (!themes[charKey]) return;
+
+    currentTheme = charKey;
+    localStorage.setItem("sap_theme", charKey);
+
+    applyTheme(charKey);
+
+    const player = document.getElementById("voicePlayer");
+
+    player.src = `../assets/audio/voices/${charKey}_${voiceLang}.mp3`;
+    player.play().catch(() => {});
+}
+
+/* Additional display preferences */
+
+function loadPreferences() {
+    let savedPreferences = {};
+
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        savedPreferences = JSON.parse(
+            localStorage.getItem("sap_user_settings") || "{}"
+        );
     } catch (error) {
-        return {};
+        savedPreferences = {};
     }
+
+    Object.keys(preferenceDefaults).forEach(key => {
+        const checkbox = document.getElementById(key);
+
+        const value =
+            typeof savedPreferences[key] === "boolean"
+                ? savedPreferences[key]
+                : preferenceDefaults[key];
+
+        checkbox.checked = value;
+        checkbox.addEventListener("change", savePreferences);
+    });
+
+    applyPreferences();
 }
 
-function saveSettings() {
-    const settings = {};
+function savePreferences() {
+    const preferences = {};
 
-    for (const key in controls) {
-        settings[key] = controls[key].checked;
-    }
+    Object.keys(preferenceDefaults).forEach(key => {
+        preferences[key] = document.getElementById(key).checked;
+    });
 
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-        status.textContent = "✓ Settings saved successfully!";
-    } catch (error) {
-        status.textContent = "Unable to save settings in this browser.";
-    }
+    localStorage.setItem(
+        "sap_user_settings",
+        JSON.stringify(preferences)
+    );
 
-    applySettings(settings);
+    applyPreferences();
 }
 
-function applySettings(settings) {
+function applyPreferences() {
     document.body.classList.toggle(
-        "compact-mode", !!settings.compactMode
+        "compact-mode",
+        document.getElementById("compactMode").checked
     );
 
     document.body.classList.toggle(
-        "large-text", !!settings.largeText
+        "large-text",
+        document.getElementById("largeText").checked
     );
 
     document.body.classList.toggle(
-        "high-contrast", !!settings.highContrast
+        "high-contrast",
+        document.getElementById("highContrast").checked
     );
 
     document.body.classList.toggle(
-        "reduce-motion", !!settings.reduceMotion
+        "reduce-motion",
+        document.getElementById("reduceMotion").checked
     );
 }
 
-function loadSettings() {
-    const settings = getSettings();
-
-    for (const key in controls) {
-        controls[key].checked = !!settings[key];
-    }
-
-    applySettings(settings);
-}
-
-for (const key in controls) {
-    controls[key].addEventListener("change", saveSettings);
-}
-
-document.getElementById("resetSettings").addEventListener("click", function() {
+function resetPreferences() {
     const confirmed = confirm(
-        "Are you sure you want to reset all website settings?"
+        "Reset all display options to their default values?"
     );
 
     if (!confirmed) return;
 
-    try {
-        localStorage.removeItem(STORAGE_KEY);
-    } catch (error) {
-        status.textContent = "Unable to reset settings.";
-        return;
+    localStorage.removeItem("sap_user_settings");
+
+    Object.keys(preferenceDefaults).forEach(key => {
+        document.getElementById(key).checked =
+            preferenceDefaults[key];
+    });
+
+    applyPreferences();
+}
+
+/* Initialize page */
+
+if (!themes[currentTheme]) {
+    currentTheme = "sonic";
+}
+
+applyTheme(currentTheme);
+updateQuotes();
+loadPreferences();
+
+/* Synchronize preferences between tabs */
+
+window.addEventListener("storage", event => {
+    if (
+        event.key === "sap_user_settings" ||
+        event.key === null
+    ) {
+        loadPreferences();
     }
 
-    for (const key in controls) {
-        controls[key].checked = false;
+    if (event.key === "sap_theme" && themes[event.newValue]) {
+        currentTheme = event.newValue;
+        applyTheme(currentTheme);
     }
 
-    applySettings({});
-    status.textContent = "✓ Settings restored to default!";
+    if (
+        event.key === "sap_voice_lang" &&
+        (event.newValue === "en" || event.newValue === "jp")
+    ) {
+        voiceLang = event.newValue;
+        updateQuotes();
+    }
 });
-
-loadSettings();
 </script>
 
 </body>
