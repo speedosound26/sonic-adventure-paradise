@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Development Updates - Sonic Adventure: Paradise</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 95%;
+    max-width: 880px;
+    margin: 20px auto;
+    padding: 25px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.subtitle { color: var(--accent-text); letter-spacing: 3px; font-size: 12px; }
+h1, h2 { color: var(--accent-text); letter-spacing: 2px; }
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 28px 0; }
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 0;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.log-entry {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dotted var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.log-date { color: #ffd700; font-weight: bold; font-size: 14px; letter-spacing: 1px; }
+.log-tag { background: #06152b; border: 1px solid var(--border-color); color: var(--accent-text); font-size: 11px; padding: 2px 8px; }
+.log-entry h3 { margin: 0 0 10px; color: white; font-size: 18px; }
+.log-entry p { margin: 0 0 10px; color: #e0f4ff; font-size: 14px; line-height: 1.65; }
+.log-entry p:last-child { margin-bottom: 0; }
+
+.footer { font-size: 11px; color: #a9c8e5; margin-top: 25px; line-height: 1.8; }
+
+@media(max-width: 500px) {
+    .main { padding: 15px 12px; }
+    .log-entry { padding: 15px; }
+    h1 { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>DEVELOPMENT UPDATES</h1>
+
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
+
+    <hr>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">DECEMBER 23, 2026</span>
+            <span class="log-tag">PORTAL &amp; ANNIVERSARY</span>
+        </div>
+        <h3>PORTAL EXPANSION, JAPANESE VERSION &amp; CHARACTER THEMES</h3>
+        <p>To celebrate the original Japanese anniversary of Sonic Adventure (December 23, 1998), we updated the official website with full Japanese language support, an expanded Media Gallery, a Sound &amp; Music section, and the new System Options menu featuring customizable Dreamcast-era character themes.</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">NOVEMBER 10, 2026</span>
+            <span class="log-tag">ARTWORK</span>
+        </div>
+        <h3>NEW PROMOTIONAL ILLUSTRATION REVEALED</h3>
+        <p>A new promotional piece created in collaboration with <strong>@PjCrupe</strong> was shared on X / Twitter, capturing the vibrant 1998–1999 Yuji Uekawa aesthetic that defines Sonic Adventure: Paradise.</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">NOVEMBER 2, 2026</span>
+            <span class="log-tag">AUDIO &amp; COLLABORATION</span>
+        </div>
+        <h3>CLASSIC SEGA CHANT SNEAK PEEK &amp; ARTIST COLLABORATION</h3>
+        <p>We shared a classic «SE~GA~♪» startup audio preview alongside early promotional illustrations and foundations for the project's creative direction and recruiting drive.</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">OCTOBER 18, 2026</span>
+            <span class="log-tag">ANNOUNCEMENT</span>
+        </div>
+        <h3>SONIC ADVENTURE: PARADISE ANNOUNCED!</h3>
+        <p>The adventure begins! We officially introduced <strong>Sonic Adventure: Paradise</strong>—an independent, non-profit fan reimagining inspired by the Dreamcast era and late-90s anime presentation.</p>
+    </div>
+
+    <hr>
+
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE<br>
+        INDEPENDENT FAN PROJECT — NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    </p>
+
+</main>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
