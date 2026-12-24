@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>このサイトについて - ソニックアドベンチャー：パラダイス</title>
+
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 95%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 25px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.subtitle {
+    color: var(--accent-text);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1, h2, h3 {
+    color: var(--accent-text);
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 30px 0;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 0;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.back:hover {
+    filter: brightness(1.2);
+}
+
+.hero {
+    background: linear-gradient(135deg, #061a38, #15589a, #08264a);
+    border: 2px solid var(--border-color);
+    padding: 45px 20px;
+    margin-top: 20px;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.hero-label {
+    color: #ffd700;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(22px, 4.5vw, 36px);
+    margin: 15px 0;
+    text-shadow: 2px 3px #06152b;
+}
+
+.hero-tagline {
+    color: white;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 20px auto 0;
+    color: #d5edff;
+    font-size: 14px;
+}
+
+.section {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 22px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.section p {
+    color: #e0f4ff;
+    font-size: 14px;
+}
+
+.quote {
+    margin: 20px 0;
+    padding: 18px;
+    background: #06152b;
+    border-left: 4px solid #ffd700;
+    color: #d5edff;
+    font-size: 16px;
+    text-align: center;
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.vision-card {
+    background: #061b37;
+    border: 1px solid var(--border-color);
+    padding: 18px;
+    text-align: center;
+}
+
+.vision-card h3 {
+    margin-top: 8px;
+}
+
+.vision-card p {
+    font-size: 12px;
+    color: #c8e5ff;
+}
+
+.location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.location {
+    background: #061b37;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    text-align: center;
+}
+
+.location strong {
+    color: var(--accent-text);
+    letter-spacing: 1px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.team-card {
+    background: #061b37;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    text-align: center;
+}
+
+.team-role {
+    color: #ffd700;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.team-description {
+    font-size: 12px !important;
+}
+
+.disclaimer {
+    background: #06152b;
+    border: 1px solid var(--border-color);
+    padding: 18px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #c8e5ff;
+    text-align: center;
+}
+
+.footer {
+    font-size: 11px;
+    color: #a9c8e5;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+@media (max-width: 500px) {
+    .main {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 30px 12px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+
+    <a class="back" href="Index.html">
+        ◀ トップページへ戻る
+    </a>
+
+    <header class="hero">
+
+        <div class="hero-label">
+            独立系ファン制作プロジェクト
+        </div>
+
+        <h1>ソニックアドベンチャー：パラダイス</h1>
+
+        <div class="hero-tagline">
+            新たな冒険が再び始まる。
+        </div>
+
+        <p class="hero-description">
+            一時代を築いた名作3Dアドベンチャーの、新たなビジョン。
+        </p>
+
+    </header>
+
+    <hr>
+
+    <section class="section">
+
+        <h2>01 — プロジェクト概要</h2>
+
+        <p>
+            <strong>『ソニックアドベンチャー：パラダイス』</strong>は、
+            『ソニックアドベンチャー』の世界観と精神にインスパイアされた、
+            非営利の独立系ファンプロジェクトです。
+        </p>
+
+        <p>
+            当時のドリームキャスト時代のアイデンティティや雰囲気、
+            魅力を大切に守りながら、新たな可能性を探求し、
+            名作3Dアドベンチャー体験を再構築することを目指しています。
+        </p>
+
+        <p>
+            本プロジェクトは、ソニックの歴史の中でも特に記憶に残る
+            名作へのオマージュとして制作されています。
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>02 — ビジョンと表現</h2>
+
+        <p>
+            『パラダイス』は1990年代後半のソニックの美学に
+            インスパイアされたアートディレクションを採用し、
+            クラシックなキャラクターデザインの影響と、
+            スタイライズされた3D空間・アニメ的演出を融合させています。
+        </p>
+
+        <div class="quote">
+            「90年代アナログアニメ風・インタラクティブムービー」
+        </div>
+
+        <p>
+            まるでインタラクティブなアニメーションの世界に
+            足を踏み入れたかのような体験を目指しています。
+        </p>
+
+        <div class="vision-grid">
+
+            <div class="vision-card">
+                <h3>クラシックアート</h3>
+                <p>
+                    1990年代後半の象徴的なソニック時代と、
+                    上川祐司氏のアートディレクションに
+                    インスパイアされたデザイン。
+                </p>
+            </div>
+
+            <div class="vision-card">
+                <h3>トゥーンレンダリング</h3>
+                <p>
+                    力強い輪郭線と表現豊かな
+                    キャラクターモデルによる、
+                    セルアニメ調のビジュアル表現。
+                </p>
+            </div>
+
+            <div class="vision-card">
+                <h3>2Dアニメーション</h3>
+                <p>
+                    2000年代初頭のデジタルアニメに
+                    影響を受けた、アニメ調の
+                    シネマティック演出。
+                </p>
+            </div>
+
+            <div class="vision-card">
+                <h3>ドリームキャスト魂</h3>
+                <p>
+                    往年のドリームキャスト作品の雰囲気や
+                    プレゼンテーションから着想を得た
+                    ビジュアルアイデンティティ。
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>03 — 技術目標</h2>
+
+        <p>
+            『ソニックアドベンチャー：パラダイス』は、
+            ドリームキャスト向け開発の可能性を探求しつつ、
+            滑らかでレスポンスの良いゲームプレイ体験の実現を目指します。
+        </p>
+
+        <div class="vision-grid">
+
+            <div class="vision-card">
+                <h3>60 FPS 目標</h3>
+                <p>
+                    安定した毎秒60フレームの
+                    滑らかな動作体験を目標としています。
+                </p>
+            </div>
+
+            <div class="vision-card">
+                <h3>DREAMCAST</h3>
+                <p>
+                    セガ ドリームキャスト実機ハードウェアにおける
+                    技術的可能性を探求しています。
+                </p>
+            </div>
+
+            <div class="vision-card">
+                <h3>GD-ROM / GDEMU</h3>
+                <p>
+                    ドリームキャスト用ディスク形式や
+                    GDEMU環境への対応も視野に入れて
+                    研究を進めています。
+                </p>
+            </div>
+
+        </div>
+
+        <p>
+            これらはプロジェクトの進化に合わせて技術的な方向性を
+            導くための開発目標です。
+        </p>
+
+    </section>
+
+    <section class="section">
+
+        <h2>04 — 冒険の舞台</h2>
+
+        <p>
+            『ソニックアドベンチャー』の世界を象徴する、
+            記憶に残る数々のロケーションからインスピレーションを得ています。
+        </p>
+
+        <div class="location-list">
+
+            <div class="location">
+                <strong>ステーションスクエア</strong>
+                <p>冒険に満ちた活気あふれる大都市。</p>
+            </div>
+
+            <div class="location">
+                <strong>ミスティックルーイン</strong>
+                <p>忘れ去られた秘密が眠る古代の地。</p>
+            </div>
+
+            <div class="location">
+                <strong>エッグキャリア</strong>
+                <p>Dr.エッグマンが誇る巨大な空中要塞。</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>05 — 開発スタッフ</h2>
+
+        <p>
+            すべての冒険はひとつのアイデアから始まります。
+            『パラダイス』は独立したクリエイティブ活動と
+            コラボレーションによって制作されています。
+        </p>
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <h3>SPEEDO</h3>
+                <div class="team-role">
+                    企画・クリエイティブディレクション
+                </div>
+                <p class="team-description">
+                    プロジェクト発案者およびクリエイティブディレクター。
+                </p>
+            </div>
+
+            <div class="team-card">
+                <h3>PJARTS</h3>
+                <div class="team-role">
+                    プロモーションイラスト
+                </div>
+                <p class="team-description">
+                    プロモーションアートおよびイラスト制作を担当。
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>06 — 免責事項・著作権表示</h2>
+
+        <div class="disclaimer">
+            『ソニックアドベンチャー：パラダイス』は、個人ファンによる非営利の独立系プロジェクトです。<br><br>
+            株式会社セガとは一切関係がなく、公認・後援・提携を受けたものではありません。<br><br>
+            「ソニック・ザ・ヘッジホッグ」および関連するすべてのキャラクター、名称、商標は各権利所有者に帰属します。<br><br>
+            本プロジェクトは『ソニックアドベンチャー』シリーズへのトリビュートとしてファンにより制作されています。
+        </div>
+
+    </section>
+
+    <hr>
+
+    <div class="quote">
+        新たな冒険が再び始まる。
+    </div>
+
+    <a class="back" href="Index.html">
+        ◀ トップページへ戻る
+    </a>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE<br>
+        INDEPENDENT FAN PROJECT<br><br>
+        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
+    </p>
+
+</main>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
