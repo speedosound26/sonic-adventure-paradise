@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon - Sonic Adventure: Paradise</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 95%;
+    max-width: 820px;
+    margin: 40px auto;
+    padding: 28px 20px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.subtitle { color: var(--accent-text); letter-spacing: 3px; font-size: 12px; }
+h1 { color: var(--accent-text); letter-spacing: 2px; font-size: 26px; margin: 10px 0; }
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 25px 0; }
+
+.wip-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 25px 20px;
+    margin: 20px 0;
+}
+
+.wip-badge {
+    display: inline-block;
+    background: #ffd700;
+    color: #06152b;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 4px 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.speaker-name {
+    color: #ffd700;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.char-dialogue {
+    color: #e0f4ff;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 15px;
+    font-style: italic;
+}
+
+.wip-note {
+    color: #a9c8e5;
+    font-size: 12.5px;
+    margin-top: 15px;
+    border-top: 1px dotted var(--border-color);
+    padding-top: 12px;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 6px;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.footer { font-size: 11px; color: #a9c8e5; margin-top: 25px; line-height: 1.8; }
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>CHARACTERS</h1>
+
+    <hr>
+
+    <div class="wip-box">
+        <div class="wip-badge">★ UNDER CONSTRUCTION / PRE-PRODUCTION ★</div>
+        <div class="speaker-name" id="speakerName">SYSTEM NARRATOR</div>
+        <p class="char-dialogue" id="charDialogue">
+            "This section is currently under construction. Please check back later for new updates."
+        </p>
+        <p class="wip-note">
+            Want to help build this part of the game? We are currently recruiting 3D artists, animators, and programmers!
+        </p>
+    </div>
+
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
+    <a class="back" href="settings.html">CHANGE THEME</a>
+
+    <hr>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE<br>
+        INDEPENDENT FAN PROJECT — NOT AFFILIATED WITH OR ENDORSED BY SEGA.
+    </p>
+
+</main>
+
+<script>
+const messages = {
+    default: {
+        speaker: "SYSTEM NARRATOR",
+        text: '"This section is currently in pre-production. New game details and visual assets will be added soon."'
+    },
+    sonic: {
+        speaker: "SONIC THE HEDGEHOG",
+        text: '"Whoa, hold on! This stage isn\'t ready for a speedrun just yet. Come back later when things heat up!"'
+    },
+    tails: {
+        speaker: 'MILES "TAILS" PROWER',
+        text: '"I\'m still calibrating the systems and running diagnostics on this page. It\'ll be ready before you know it!"'
+    },
+    knuckles: {
+        speaker: "KNUCKLES THE ECHIDNA",
+        text: '"Hey! This area is off-limits while it\'s still being built. Come back once the work is done."'
+    },
+    amy: {
+        speaker: "AMY ROSE",
+        text: '"Aww, nothing to see here yet! Let\'s check out the Media Gallery or Sound & Music while we wait!"'
+    },
+    big: {
+        speaker: "BIG THE CAT",
+        text: '"Hmm... I looked around, but Froggy isn\'t here yet. Maybe we should come back later..."'
+    },
+    gamma: {
+        speaker: "E-102 GAMMA",
+        text: '"Data incomplete. Section currently in development phase. Stand by for future updates."'
+    }
+};
+
+const activeTheme = localStorage.getItem("sap_theme") || "default";
+const msg = messages[activeTheme] || messages.default;
+document.getElementById("speakerName").textContent = msg.speaker;
+document.getElementById("charDialogue").textContent = msg.text;
+</script>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
