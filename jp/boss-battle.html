@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>準備中 - ソニックアドベンチャー：パラダイス</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 95%;
+    max-width: 820px;
+    margin: 40px auto;
+    padding: 28px 20px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.subtitle { color: var(--accent-text); letter-spacing: 3px; font-size: 12px; }
+h1 { color: var(--accent-text); letter-spacing: 2px; font-size: 24px; margin: 10px 0; }
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 25px 0; }
+
+.wip-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 25px 20px;
+    margin: 20px 0;
+}
+
+.wip-badge {
+    display: inline-block;
+    background: #ffd700;
+    color: #06152b;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 4px 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.speaker-name {
+    color: #ffd700;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.char-dialogue {
+    color: #e0f4ff;
+    font-size: 14.5px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 15px;
+}
+
+.wip-note {
+    color: #a9c8e5;
+    font-size: 12.5px;
+    margin-top: 15px;
+    border-top: 1px dotted var(--border-color);
+    padding-top: 12px;
+    line-height: 1.7;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 6px;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.footer { font-size: 11px; color: #a9c8e5; margin-top: 25px; line-height: 1.8; }
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>【キャラクター】</h1>
+
+    <hr>
+
+    <div class="wip-box">
+        <div class="wip-badge">★ ただいま準備中・鋭意制作中 ★</div>
+        <div class="speaker-name" id="speakerName">システムナレーター</div>
+        <p class="char-dialogue" id="charDialogue">
+            「このコンテンツは現在制作中です。今後のアップデートをお待ちください。」
+        </p>
+        <p class="wip-note">
+            現在、3Dモデラー・アニメーター・プログラマーなどの制作スタッフを募集中です！
+        </p>
+    </div>
+
+    <a class="back" href="Index.html">◀ トップページへ戻る</a>
+    <a class="back" href="Settings.html">テーマ変更</a>
+
+    <hr>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE<br>
+        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
+    </p>
+
+</main>
+
+<script>
+const messages = {
+    default: {
+        speaker: "システムナレーター",
+        text: "「このコンテンツは現在制作中です。今後のアップデートをお待ちください。」"
+    },
+    sonic: {
+        speaker: "ソニック・ザ・ヘッジホッグ",
+        text: "「おっと、ちょっと待ってくれ！このステージはまだ準備中なんだ。また後で遊びに来てくれよな！」"
+    },
+    tails: {
+        speaker: 'マイルス "テイルス" パウアー',
+        text: "「今このページのシステムを調整中なんだ。すぐに公開できるように頑張るから、もう少し待っててね！」"
+    },
+    knuckles: {
+        speaker: "ナックルズ・ザ・エキドゥナ",
+        text: "「おい！ここはまだ作業中だから立ち入り禁止だぜ。準備が整ったらまた来な！」"
+    },
+    amy: {
+        speaker: "エミー・ローズ",
+        text: "「あらら、ここはまだ準備中みたい！待っている間にメディアギャラリーやサウンドを見ていきましょうよ！」"
+    },
+    big: {
+        speaker: "ビッグ・ザ・キャット",
+        text: "「うーん…探してみたけど、カエルくんはまだここにはいないみたいだなぁ。また後で来てみようかな…」"
+    },
+    gamma: {
+        speaker: "E-102 ガンマ",
+        text: "「データ未完成。現在開発フェーズを実行中。次回アップデートまで待機してください。」"
+    }
+};
+
+const activeTheme = localStorage.getItem("sap_theme") || "default";
+const msg = messages[activeTheme] || messages.default;
+document.getElementById("speakerName").textContent = msg.speaker;
+document.getElementById("charDialogue").textContent = msg.text;
+</script>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
