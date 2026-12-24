@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Sonic Adventure: Paradise — An independent, non-profit fan project inspired by the Dreamcast era and Yuji Uekawa's iconic art style.">
+
 <title>Sonic Adventure: Paradise</title>
 
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -120,14 +122,79 @@ h2 {
     line-height: 1.7;
 }
 
+/* GLOBAL SETTINGS */
+
+body.large-text {
+    font-size: 115%;
+}
+
+body.large-text .welcome-text {
+    font-size: 18px;
+}
+
+body.large-text .legal-box {
+    font-size: 13px;
+}
+
+body.high-contrast {
+    color: #fff;
+    background-color: #000;
+}
+
+body.high-contrast .main {
+    background: #00152c;
+    border: 3px solid #fff;
+}
+
+body.high-contrast .legal-box {
+    background: #000;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+body.high-contrast .subtitle,
+body.high-contrast h2,
+body.high-contrast .presented,
+body.high-contrast .footer {
+    color: #fff;
+}
+
+body.compact-mode .main {
+    max-width: 550px;
+    padding: 18px;
+}
+
+body.compact-mode .logo {
+    max-width: 400px;
+}
+
+body.compact-mode hr {
+    margin: 18px 0;
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
 @media(max-width: 500px) {
-    .main { margin: 30px auto; padding: 22px 15px; }
-    .language { width: 90%; }
+    .main {
+        margin: 30px auto;
+        padding: 22px 15px;
+    }
+
+    .language {
+        width: 90%;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <main class="main">
 
     <p class="subtitle">SONIC TEAM INSPIRED PROJECT</p>
@@ -176,17 +243,74 @@ h2 {
     <hr>
 
     <footer class="footer">
-        <p class="presented">Presented by SpeedoSound — Inspired by SONICTEAM</p>
-        
+
+        <p class="presented">
+            Presented by SpeedoSound — Inspired by SONICTEAM
+        </p>
+
         <div class="legal-box">
             <strong>DISCLAIMER &amp; COPYRIGHT NOTICE:</strong><br>
             SONIC ADVENTURE: PARADISE IS AN INDEPENDENT, NON-PROFIT FAN PROJECT CREATED FOR EDUCATIONAL AND ENTERTAINMENT PURPOSES ONLY. IT IS NOT AFFILIATED WITH, SPONSORED, OR ENDORSED BY SEGA CORPORATION OR SONIC TEAM.<br><br>
             "SONIC THE HEDGEHOG", "SONIC ADVENTURE", "DREAMCAST", "SONIC TEAM", AND ALL RELATED CHARACTERS, NAMES, LOGOS, AND ASSETS ARE REGISTERED TRADEMARKS AND COPYRIGHTS OF © SEGA / © SONICTEAM, LTD. ALL RIGHTS RESERVED. NO COPYRIGHT INFRINGEMENT IS INTENDED.
         </div>
+
     </footer>
 
 </main>
 
+<!-- EXISTING THEME SYSTEM -->
 <script src="assets/theme.js"></script>
+
+<!-- GLOBAL USER SETTINGS -->
+<script>
+(function () {
+
+    const KEY = "sap_user_settings";
+
+    function loadGlobalSettings() {
+        try {
+            const settings = JSON.parse(
+                localStorage.getItem(KEY) || "{}"
+            );
+
+            document.body.classList.toggle(
+                "compact-mode",
+                !!settings.compactMode
+            );
+
+            document.body.classList.toggle(
+                "large-text",
+                !!settings.largeText
+            );
+
+            document.body.classList.toggle(
+                "high-contrast",
+                !!settings.highContrast
+            );
+
+            document.body.classList.toggle(
+                "reduce-motion",
+                !!settings.reduceMotion
+            );
+
+        } catch (error) {
+            console.warn(
+                "SAP: Could not load user settings.",
+                error
+            );
+        }
+    }
+
+    loadGlobalSettings();
+
+    window.addEventListener("storage", function(event) {
+        if (event.key === KEY || event.key === null) {
+            loadGlobalSettings();
+        }
+    });
+
+})();
+</script>
+
 </body>
 </html>
