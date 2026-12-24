@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>オプション＆テーマ設定 - ソニックアドベンチャー：パラダイス</title>
+<title>Settings - Sonic Adventure: Paradise</title>
 <link rel="icon" type="image/png" href="../assets/images/favicon.png">
 
 <style>
@@ -28,12 +29,12 @@ body {
     margin: 0;
     padding: 20px 10px;
     background-color: var(--bg-dark);
-    background-image: url("../assets/images/background.jpg");
+    background-image: url("../assets/images/background.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     color: white;
-    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", Arial, sans-serif;
     text-align: center;
     transition: background-color 0.3s;
 }
@@ -78,6 +79,8 @@ hr {
     font-size: 14px;
 }
 
+/* VOICE LANGUAGE */
+
 .voice-toggle {
     display: inline-flex;
     border: 2px solid var(--border-color);
@@ -99,6 +102,8 @@ hr {
     background: linear-gradient(var(--btn-top), var(--btn-bottom));
     color: #ffd700;
 }
+
+/* CHARACTER GRID */
 
 .char-grid {
     display: grid;
@@ -134,7 +139,7 @@ hr {
 }
 
 .char-name {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
     margin-bottom: 6px;
 }
@@ -142,7 +147,33 @@ hr {
 .char-quote {
     font-size: 12.5px;
     color: #e0f4ff;
+    font-style: italic;
     min-height: 36px;
+}
+
+/* CHARACTER DIALOGUE BOX */
+
+.dialogue-box {
+    background: #06152b;
+    border: 2px solid var(--border-color);
+    padding: 18px;
+    margin-top: 20px;
+    color: white;
+    min-height: 100px;
+    text-align: left;
+    transition: border-color 0.3s;
+}
+
+.dialogue-box strong {
+    color: var(--accent-text);
+    letter-spacing: 1px;
+    font-size: 15px;
+}
+
+.dialogue-box p {
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 0;
     line-height: 1.5;
 }
 
@@ -160,7 +191,6 @@ hr {
     font-size: 11px;
     color: #a9c8e5;
     margin-top: 25px;
-    line-height: 1.8;
 }
 </style>
 </head>
@@ -169,128 +199,215 @@ hr {
 <main class="main">
 
     <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
-    <h1>【オプション＆テーマ設定】</h1>
+    <h1>SYSTEM OPTIONS &amp; THEMES</h1>
 
-    <a class="back" href="Index.html">◀ トップページへ戻る</a>
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
     <hr>
 
-    <h2>【ボイス言語設定】</h2>
+    <h2>VOICE LANGUAGE</h2>
+
     <div class="voice-toggle">
-        <button id="btn-jp" class="voice-btn active" onclick="setVoiceLang('jp')">日本語 (JAPANESE)</button>
-        <button id="btn-en" class="voice-btn" onclick="setVoiceLang('en')">ENGLISH (英語)</button>
+        <button id="btn-en" class="voice-btn active" onclick="setVoiceLang('en')">
+            ENGLISH
+        </button>
+
+        <button id="btn-jp" class="voice-btn" onclick="setVoiceLang('jp')">
+            日本語 (JAPANESE)
+        </button>
     </div>
 
-    <h2>【キャラクターテーマ選択】</h2>
-    <p style="font-size: 13px; color: #c8e5ff;">キャラクターを選ぶと、画面カラーの変更とボイス再生ができます！</p>
+    <h2>SELECT CHARACTER THEME</h2>
+
+    <p style="font-size: 13px; color: #c8e5ff;">
+        Choose a character to customize the portal colors and hear their voice line!
+    </p>
 
     <div class="char-grid">
-        <div class="char-card selected" id="card-sonic" onclick="selectCharacter('sonic')">
-            <div class="color-dot" style="background: #1a66cc;"></div>
-            <div class="char-name">ソニック・ザ・ヘッジホッグ</div>
-            <div class="char-quote" id="quote-sonic">「お楽しみはこれからだぜ！」</div>
+
+        <!-- DEFAULT -->
+        <div class="char-card" id="card-default" onclick="selectCharacter('default')">
+            <div class="color-dot" style="background: #8a9aaa;"></div>
+            <div class="char-name">NARRATOR (DEFAULT)</div>
+            <div class="char-quote" id="quote-default"></div>
         </div>
 
+        <!-- SONIC -->
+        <div class="char-card" id="card-sonic" onclick="selectCharacter('sonic')">
+            <div class="color-dot" style="background: #1a66cc;"></div>
+            <div class="char-name">SONIC THE HEDGEHOG</div>
+            <div class="char-quote" id="quote-sonic"></div>
+        </div>
+
+        <!-- TAILS -->
         <div class="char-card" id="card-tails" onclick="selectCharacter('tails')">
             <div class="color-dot" style="background: #e68a00;"></div>
-            <div class="char-name">マイルス "テイルス" パウアー</div>
-            <div class="char-quote" id="quote-tails">「僕だってやれるんだ！見ててね！」</div>
+            <div class="char-name">MILES "TAILS" PROWER</div>
+            <div class="char-quote" id="quote-tails"></div>
         </div>
 
+        <!-- KNUCKLES -->
         <div class="char-card" id="card-knuckles" onclick="selectCharacter('knuckles')">
             <div class="color-dot" style="background: #cc1a1a;"></div>
-            <div class="char-name">ナックルズ・ザ・エキドゥナ</div>
-            <div class="char-quote" id="quote-knuckles">「マスターエメラルドは俺が守る！」</div>
+            <div class="char-name">KNUCKLES THE ECHIDNA</div>
+            <div class="char-quote" id="quote-knuckles"></div>
         </div>
 
+        <!-- AMY -->
         <div class="char-card" id="card-amy" onclick="selectCharacter('amy')">
             <div class="color-dot" style="background: #e64d8a;"></div>
-            <div class="char-name">エミー・ローズ</div>
-            <div class="char-quote" id="quote-amy">「ソニック、待っててね！あたしに任せて！」</div>
+            <div class="char-name">AMY ROSE</div>
+            <div class="char-quote" id="quote-amy"></div>
         </div>
 
+        <!-- BIG -->
         <div class="char-card" id="card-big" onclick="selectCharacter('big')">
             <div class="color-dot" style="background: #6b3fa0;"></div>
-            <div class="char-name">ビッグ・ザ・キャット</div>
-            <div class="char-quote" id="quote-big">「カエルくん、どこにいっちゃったのかなぁ？」</div>
+            <div class="char-name">BIG THE CAT</div>
+            <div class="char-quote" id="quote-big"></div>
         </div>
 
+        <!-- GAMMA -->
         <div class="char-card" id="card-gamma" onclick="selectCharacter('gamma')">
             <div class="color-dot" style="background: #5c6670;"></div>
-            <div class="char-name">E-102 ガンマ</div>
-            <div class="char-quote" id="quote-gamma">「ターゲット確認。ミッションを開始します。」</div>
+            <div class="char-name">E-102 GAMMA</div>
+            <div class="char-quote" id="quote-gamma"></div>
         </div>
+
+    </div>
+
+    <!-- DIALOGUE BOX -->
+
+    <div class="dialogue-box">
+        <strong id="dialogueName">NARRATOR (DEFAULT)</strong>
+        <p id="dialogueText">
+            Options: You can customize various options.
+        </p>
     </div>
 
     <div class="status-bar" id="statusBar">
-        現在のテーマ：ソニック・ザ・ヘッジホッグ（標準）
+        CURRENT THEME: SONIC THE HEDGEHOG (DEFAULT)
     </div>
 
     <audio id="voicePlayer" preload="none"></audio>
 
     <hr>
 
-    <a class="back" href="Index.html">◀ トップページへ戻る</a>
+    <a class="back" href="index.html">◀ BACK TO MAIN PAGE</a>
 
     <p class="footer">
-        SONIC ADVENTURE: PARADISE<br>
-        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
+        SONIC ADVENTURE: PARADISE IS AN INDEPENDENT FAN PROJECT.<br>
+        NOT AFFILIATED WITH OR ENDORSED BY SEGA.
     </p>
 
 </main>
 
 <script>
-let voiceLang = localStorage.getItem("sap_voice_lang") || "jp";
+let voiceLang = localStorage.getItem("sap_voice_lang") || "en";
 let currentTheme = localStorage.getItem("sap_theme") || "sonic";
 
 const themes = {
+    default: {
+        name: "NARRATOR (DEFAULT)",
+        dark: "#071c39",
+        main: "#123d70",
+        card: "#08264a",
+        border: "#76b9e8",
+        accent: "#a9dfff",
+        top: "#318bd0",
+        bottom: "#07519a",
+        en: '"Options: You can customize various options."',
+        jp: '「オプション：各種設定を変更できます。」'
+    },
+
     sonic: {
-        name: "ソニック・ザ・ヘッジホッグ",
-        dark: "#071c39", main: "#123d70", card: "#08264a",
-        border: "#76b9e8", accent: "#a9dfff", top: "#318bd0", bottom: "#07519a",
+        name: "SONIC THE HEDGEHOG",
+        dark: "#071c39",
+        main: "#123d70",
+        card: "#08264a",
+        border: "#76b9e8",
+        accent: "#a9dfff",
+        top: "#318bd0",
+        bottom: "#07519a",
         en: '"Aw yeah! This is happenin\'!"',
         jp: '「お楽しみはこれからだぜ！」'
     },
+
     tails: {
-        name: 'マイルス "テイルス" パウアー',
-        dark: "#3b2300", main: "#7a4900", card: "#4f2f00",
-        border: "#ffbe4d", accent: "#ffe099", top: "#f09800", bottom: "#9e5e00",
+        name: 'MILES "TAILS" PROWER',
+        dark: "#3b2300",
+        main: "#7a4900",
+        card: "#4f2f00",
+        border: "#ffbe4d",
+        accent: "#ffe099",
+        top: "#f09800",
+        bottom: "#9e5e00",
         en: '"I can do it! Watch me!"',
         jp: '「僕だってやれるんだ！見ててね！」'
     },
+
     knuckles: {
-        name: "ナックルズ・ザ・エキドゥナ",
-        dark: "#380707", main: "#731414", card: "#4a0a0a",
-        border: "#ff7070", accent: "#ffb3b3", top: "#d92626", bottom: "#850d0d",
+        name: "KNUCKLES THE ECHIDNA",
+        dark: "#380707",
+        main: "#731414",
+        card: "#4a0a0a",
+        border: "#ff7070",
+        accent: "#ffb3b3",
+        top: "#d92626",
+        bottom: "#850d0d",
         en: '"Here I come, rougher than the rest of them!"',
         jp: '「マスターエメラルドは俺が守る！」'
     },
+
     amy: {
-        name: "エミー・ローズ",
-        dark: "#3b0b22", main: "#781b48", card: "#4f0f2e",
-        border: "#ff8cc6", accent: "#ffc2e0", top: "#e64595", bottom: "#941956",
+        name: "AMY ROSE",
+        dark: "#3b0b22",
+        main: "#781b48",
+        card: "#4f0f2e",
+        border: "#ff8cc6",
+        accent: "#ffc2e0",
+        top: "#e64595",
+        bottom: "#941956",
         en: '"My sweet passion! Leave it to me!"',
         jp: '「ソニック、待っててね！あたしに任せて！」'
     },
+
     big: {
-        name: "ビッグ・ザ・キャット",
-        dark: "#1f0e38", main: "#432273", card: "#2b144d",
-        border: "#b88cff", accent: "#dcc2ff", top: "#7c47cc", bottom: "#461e80",
+        name: "BIG THE CAT",
+        dark: "#1f0e38",
+        main: "#432273",
+        card: "#2b144d",
+        border: "#b88cff",
+        accent: "#dcc2ff",
+        top: "#7c47cc",
+        bottom: "#461e80",
         en: '"Froggy, where are you?"',
         jp: '「カエルくん、どこにいっちゃったのかなぁ？」'
     },
+
     gamma: {
-        name: "E-102 ガンマ",
-        dark: "#181c20", main: "#363e47", card: "#22272e",
-        border: "#a3b1bf", accent: "#d4dee8", top: "#687685", bottom: "#39414a",
+        name: "E-102 GAMMA",
+        dark: "#181c20",
+        main: "#363e47",
+        card: "#22272e",
+        border: "#a3b1bf",
+        accent: "#d4dee8",
+        top: "#687685",
+        bottom: "#39414a",
         en: '"Target confirmed. Beginning mission."',
         jp: '「ターゲット確認。ミッションを開始します。」'
     }
 };
 
+/* APPLY CHARACTER THEME */
+
 function applyTheme(charKey) {
     const t = themes[charKey];
+
+    if (!t) return;
+
     const root = document.documentElement.style;
+
     root.setProperty("--bg-dark", t.dark);
     root.setProperty("--bg-main", t.main);
     root.setProperty("--bg-card", t.card);
@@ -299,37 +416,101 @@ function applyTheme(charKey) {
     root.setProperty("--btn-top", t.top);
     root.setProperty("--btn-bottom", t.bottom);
 
-    document.querySelectorAll(".char-card").forEach(c => c.classList.remove("selected"));
-    document.getElementById("card-" + charKey).classList.add("selected");
-    document.getElementById("statusBar").textContent = "現在のテーマ：" + t.name;
+    document.querySelectorAll(".char-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    const selectedCard = document.getElementById("card-" + charKey);
+
+    if (selectedCard) {
+        selectedCard.classList.add("selected");
+    }
+
+    document.getElementById("statusBar").textContent =
+        "CURRENT THEME: " + t.name;
 }
+
+/* UPDATE CHARACTER QUOTES */
 
 function updateQuotes() {
     Object.keys(themes).forEach(key => {
-        document.getElementById("quote-" + key).textContent = themes[key][voiceLang];
+        const quote = document.getElementById("quote-" + key);
+
+        if (quote) {
+            quote.textContent = themes[key][voiceLang];
+        }
     });
-    document.getElementById("btn-en").classList.toggle("active", voiceLang === "en");
-    document.getElementById("btn-jp").classList.toggle("active", voiceLang === "jp");
+
+    document.getElementById("btn-en").classList.toggle(
+        "active", voiceLang === "en"
+    );
+
+    document.getElementById("btn-jp").classList.toggle(
+        "active", voiceLang === "jp"
+    );
 }
+
+/* UPDATE DIALOGUE BOX */
+
+function updateDialogue(charKey) {
+    const t = themes[charKey];
+
+    if (!t) return;
+
+    document.getElementById("dialogueName").textContent = t.name;
+    document.getElementById("dialogueText").textContent = t[voiceLang];
+}
+
+/* CHANGE VOICE LANGUAGE */
 
 function setVoiceLang(lang) {
+    if (lang !== "en" && lang !== "jp") return;
+
     voiceLang = lang;
+
     localStorage.setItem("sap_voice_lang", lang);
+
     updateQuotes();
+    updateDialogue(currentTheme);
 }
 
+/* SELECT CHARACTER */
+
 function selectCharacter(charKey) {
+    if (!themes[charKey]) return;
+
     currentTheme = charKey;
+
     localStorage.setItem("sap_theme", charKey);
+
     applyTheme(charKey);
+    updateDialogue(charKey);
 
     const player = document.getElementById("voicePlayer");
+
+    player.pause();
+    player.currentTime = 0;
+
     player.src = `../assets/audio/voices/${charKey}_${voiceLang}.mp3`;
-    player.play().catch(() => {});
+
+    player.play().catch(error => {
+        console.log("Voice playback unavailable:", error);
+    });
+}
+
+/* INITIALIZE SETTINGS */
+
+if (!themes[currentTheme]) {
+    currentTheme = "sonic";
+}
+
+if (voiceLang !== "en" && voiceLang !== "jp") {
+    voiceLang = "en";
 }
 
 applyTheme(currentTheme);
 updateQuotes();
+updateDialogue(currentTheme);
 </script>
 
 </body>
