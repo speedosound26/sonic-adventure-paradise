@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開発日記 - ソニックアドベンチャー：パラダイス</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+<style>
+@font-face {
+    font-family: "Impress";
+    src: url("../assets/fonts/Impress%20Regular.otf") format("opentype");
+}
+
+:root {
+    --bg-dark: #071c39;
+    --bg-main: #123d70;
+    --bg-card: #08264a;
+    --border-color: #76b9e8;
+    --accent-text: #a9dfff;
+    --btn-top: #318bd0;
+    --btn-bottom: #07519a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    background-color: var(--bg-dark);
+    background-image: url("../assets/images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: "Impress", "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    text-align: center;
+}
+
+.main {
+    width: 95%;
+    max-width: 880px;
+    margin: 20px auto;
+    padding: 25px;
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 0 5px #06152b;
+}
+
+.subtitle { color: var(--accent-text); letter-spacing: 3px; font-size: 12px; }
+h1, h2 { color: var(--accent-text); letter-spacing: 2px; }
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 28px 0; }
+
+.back {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 10px 0;
+    background: linear-gradient(var(--btn-top), var(--btn-bottom));
+    border: 2px solid var(--accent-text);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.log-entry {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dotted var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.log-date { color: #ffd700; font-weight: bold; font-size: 14px; letter-spacing: 1px; }
+.log-tag { background: #06152b; border: 1px solid var(--border-color); color: var(--accent-text); font-size: 11px; padding: 2px 8px; }
+.log-entry h3 { margin: 0 0 10px; color: white; font-size: 17px; }
+.log-entry p { margin: 0 0 10px; color: #e0f4ff; font-size: 14px; line-height: 1.75; }
+.log-entry p:last-child { margin-bottom: 0; }
+
+.footer { font-size: 11px; color: #a9c8e5; margin-top: 25px; line-height: 1.8; }
+
+@media(max-width: 500px) {
+    .main { padding: 15px 12px; }
+    .log-entry { padding: 15px; }
+    h1 { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <p class="subtitle">SONIC ADVENTURE: PARADISE</p>
+    <h1>【開発日記】</h1>
+
+    <a class="back" href="Index.html">◀ トップページへ戻る</a>
+
+    <hr>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">2026年12月23日</span>
+            <span class="log-tag">公式サイト＆記念企画</span>
+        </div>
+        <h3>公式サイト大型アップデート・日本語版＆キャラクターテーマ機能公開</h3>
+        <p>初代『ソニックアドベンチャー』の日本発売日（1998年12月23日）を記念し、日本語版公式サイトの公開をはじめ、メディアギャラリーの拡張、サウンドページの追加、さらにドリームキャスト時代のキャラクターテーマに変更できる「オプション」機能を実装しました！</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">2026年11月10日</span>
+            <span class="log-tag">アートワーク</span>
+        </div>
+        <h3>新規プロモーションイラストを公開！</h3>
+        <p>イラストレーターの <strong>@PjCrupe</strong> 氏とのコラボレーションによる新たなプロモーションアートを公式X（旧Twitter）にて公開しました。1998～1999年の上川祐司氏のアートスタイルにインスパイアされた世界観を表現しています。</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">2026年11月2日</span>
+            <span class="log-tag">サウンド＆コラボ</span>
+        </div>
+        <h3>おなじみのSEGAコール先行公開＆アーティストコラボ発表</h3>
+        <p>起動時のおなじみ「セ～ガ～♪」ボイス風のサウンドプレビューと初期コンセプトイラストを公開し、プロジェクトの方向性および制作スタッフ募集をスタートしました。</p>
+    </div>
+
+    <div class="log-entry">
+        <div class="log-header">
+            <span class="log-date">2026年10月18日</span>
+            <span class="log-tag">プロジェクト発表</span>
+        </div>
+        <h3>『ソニックアドベンチャー：パラダイス』正式発表！</h3>
+        <p>新たな冒険が幕を開けます！ドリームキャスト時代と90年代後半のアニメ表現にインスパイアされた非営利ファンプロジェクト<strong>『ソニックアドベンチャー：パラダイス』</strong>を正式発表し、ティザーサイトを公開しました。</p>
+    </div>
+
+    <hr>
+
+    <a class="back" href="Index.html">◀ トップページへ戻る</a>
+
+    <p class="footer">
+        SONIC ADVENTURE: PARADISE<br>
+        ※本サイトはファンによる非公式プロジェクトであり、株式会社セガとは一切関係ありません。
+    </p>
+
+</main>
+
+<script src="../assets/theme.js"></script>
+</body>
+</html>
